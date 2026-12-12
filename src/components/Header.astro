@@ -49,6 +49,7 @@ const nav = sections.filter((section) => 'nav' in section);
     toggle.textContent = labelMenu;
     menu.classList.remove('is-open');
     document.documentElement.classList.remove('menu-open');
+    document.dispatchEvent(new CustomEvent('menu:toggle', { detail: { open: false } }));
     toggle.focus();
   };
 
@@ -63,6 +64,7 @@ const nav = sections.filter((section) => 'nav' in section);
     toggle.textContent = labelClose;
     menu.classList.add('is-open');
     document.documentElement.classList.add('menu-open');
+    document.dispatchEvent(new CustomEvent('menu:toggle', { detail: { open: true } }));
     links[0]?.focus();
   });
 
@@ -74,6 +76,9 @@ const nav = sections.filter((section) => 'nav' in section);
         toggle.textContent = labelMenu;
         menu.classList.remove('is-open');
         document.documentElement.classList.remove('menu-open');
+        document.dispatchEvent(
+          new CustomEvent('menu:toggle', { detail: { open: false } }),
+        );
       }
     }),
   );

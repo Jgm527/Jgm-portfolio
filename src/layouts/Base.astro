@@ -31,6 +31,16 @@ const { title, description } = Astro.props;
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        root.classList.add('fx-ready');
+        window.setTimeout(() => {
+          if (!root.classList.contains('fx-started')) root.classList.remove('fx-ready');
+        }, 3000);
+      })();
+    </script>
     <SEO title={title} description={description} />
   </head>
   <body>
@@ -40,5 +50,9 @@ const { title, description } = Astro.props;
       <slot />
     </main>
     <Footer />
+    <script>
+      import { initMotion } from '../motion';
+      initMotion();
+    </script>
   </body>
 </html>
