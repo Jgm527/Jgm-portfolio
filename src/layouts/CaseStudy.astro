@@ -46,7 +46,12 @@ const { data } = entry;
       <ul class="case-study__links" role="list">
         {data.links.map((link) => (
           <li>
-            <a class="mono" href={link.url}>
+            <a
+              class="mono"
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               {link.label} ↗
             </a>
           </li>
