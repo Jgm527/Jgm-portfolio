@@ -1,6 +1,6 @@
 ---
 title: Build your own vault
-order: 5
+order: 6
 groups: [talks]
 types: [Workshop]
 year: 2026

@@ -1,6 +1,6 @@
 ---
 title: External memory for AI
-order: 4
+order: 5
 groups: [talks]
 types: [Talk]
 year: 2026

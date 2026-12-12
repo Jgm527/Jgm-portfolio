@@ -1,6 +1,6 @@
 ---
 title: Warehouse & Tools
-order: 6
+order: 7
 groups: [projects]
 types: [Project]
 year: 2025
