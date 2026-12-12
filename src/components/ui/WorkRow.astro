@@ -23,7 +23,12 @@ const preview = data.cover ? data.cover.src : '';
     <span class="work-row__type mono">{data.types.join(', ')}</span>
     <span class="work-row__year mono">{data.year}</span>
     <span class="work-row__title">{data.title}</span>
-    <span class="work-row__one-liner">{data.oneLiner}</span>
+    <span class="work-row__desc">
+      <span class="work-row__one-liner">{data.oneLiner}</span>
+      <span class="work-row__hook" aria-hidden="true">
+        {data.hook}
+      </span>
+    </span>
     <span class="work-row__arrow" aria-hidden="true">
       →
     </span>
@@ -45,17 +50,54 @@ const preview = data.cover ? data.cover.src : '';
   }
 
   .work-row__link {
+    position: relative;
     display: grid;
     grid-template-columns: 4rem 10rem 5rem minmax(0, 1.4fr) minmax(0, 1fr) auto;
     align-items: baseline;
     gap: 1rem;
-    padding-block: 1.5rem;
+    padding: 1.5rem 1rem;
+    margin-inline: -1rem;
+    transition: color 0.25s var(--ease-out);
+  }
+
+  /* Contrasting panel that opens from the centre outwards. */
+  .work-row__link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: var(--accent);
+    border-radius: 0.5rem;
+    clip-path: inset(0 50% 0 50%);
+    transition: clip-path 0.55s var(--ease-out);
+  }
+
+  .work-row__link > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .work-row__link:is(:hover, :focus-visible)::before {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .work-row__link:is(:hover, :focus-visible) {
+    color: var(--bg);
+  }
+
+  .work-row__link:focus-visible {
+    outline-color: var(--fg);
   }
 
   .work-row__index,
   .work-row__type,
   .work-row__year {
     color: var(--fg-muted);
+  }
+
+  .work-row__link:is(:hover, :focus-visible)
+    :is(.work-row__index, .work-row__type, .work-row__year) {
+    color: var(--bg);
   }
 
   .work-row__title {
@@ -70,10 +112,41 @@ const preview = data.cover ? data.cover.src : '';
     transform: translateX(1ch);
   }
 
-  .work-row__one-liner {
-    color: var(--fg-muted);
+  .work-row__desc {
+    display: grid;
+    align-self: center;
+  }
+
+  .work-row__one-liner,
+  .work-row__hook {
+    grid-area: 1 / 1;
     font-size: 0.95rem;
     line-height: 1.4;
+  }
+
+  .work-row__one-liner {
+    color: var(--fg-muted);
+    transition: opacity 0.25s var(--ease-out);
+  }
+
+  .work-row__hook {
+    color: var(--bg);
+    font-weight: 500;
+    opacity: 0;
+    transform: translateY(0.4rem);
+    transition:
+      opacity 0.3s var(--ease-out),
+      transform 0.45s var(--ease-out);
+  }
+
+  .work-row__link:is(:hover, :focus-visible) .work-row__one-liner {
+    opacity: 0;
+  }
+
+  .work-row__link:is(:hover, :focus-visible) .work-row__hook {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.15s;
   }
 
   .work-row__arrow {
@@ -82,9 +155,8 @@ const preview = data.cover ? data.cover.src : '';
     transition: transform 0.4s var(--ease-out);
   }
 
-  .work-row__link:hover .work-row__arrow,
-  .work-row__link:focus-visible .work-row__arrow {
-    transform: translateX(0.35rem);
+  .work-row__link:is(:hover, :focus-visible) .work-row__arrow {
+    transform: translateX(0.35rem) rotate(-45deg);
   }
 
   .work-row__draft {
@@ -119,7 +191,7 @@ const preview = data.cover ? data.cover.src : '';
       grid-area: title;
     }
 
-    .work-row__one-liner {
+    .work-row__desc {
       grid-area: liner;
     }
 
