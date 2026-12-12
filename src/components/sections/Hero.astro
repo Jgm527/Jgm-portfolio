@@ -6,7 +6,7 @@ const metaParts = [site.role, site.location, site.availability].filter(
 );
 ---
 
-<section class="hero container" aria-labelledby="hero-title">
+<section class="hero" aria-labelledby="hero-title">
   <h1
     class="hero__title"
     id="hero-title"
@@ -53,12 +53,12 @@ const metaParts = [site.role, site.location, site.availability].filter(
     justify-content: flex-end;
     gap: 2rem;
     min-height: 100svh;
-    padding-block: 8rem 3rem;
+    padding: 8rem var(--pad-x) 3rem;
   }
 
   .hero__title {
     font-family: var(--font-display);
-    font-size: clamp(2rem, 8.5vw, 11rem);
+    font-size: clamp(2rem, 7.3vw, 9rem);
     font-weight: 600;
     line-height: 0.9;
     letter-spacing: -0.02em;
@@ -68,6 +68,10 @@ const metaParts = [site.role, site.location, site.availability].filter(
     display: block;
     overflow: hidden;
     white-space: nowrap;
+    /* Extra room so ascenders and descenders are not clipped by the mask;
+       negative margins keep the visual leading tight. */
+    padding-block: 0.12em;
+    margin-block: -0.12em;
   }
 
   .hero__line-inner {

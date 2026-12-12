@@ -34,6 +34,10 @@ export const stretch: Effect = (el, opts, ctx) => {
     };
   }
 
+  // The plan anchors the scrub to the hero section so the stretch starts as
+  // soon as the page scrolls, not only when the headline reaches the top.
+  const trigger = el.closest('section') ?? el;
+
   const scrub = gsap.fromTo(
     el,
     { fontVariationSettings: `'wdth' ${base}` },
@@ -41,7 +45,7 @@ export const stretch: Effect = (el, opts, ctx) => {
       fontVariationSettings: `'wdth' ${max}`,
       ease: 'none',
       scrollTrigger: {
-        trigger: el,
+        trigger,
         start: 'top top',
         end: 'bottom top',
         scrub: 0.6,

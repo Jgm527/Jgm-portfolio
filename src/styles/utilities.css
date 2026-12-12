@@ -57,6 +57,12 @@ html.lenis body {
   opacity: 0;
 }
 
+/* SplitText line masks: let ascenders and descenders paint outside the line
+   box while keeping the reveal mask. */
+.split-line-mask {
+  overflow-clip-margin: 0.12em;
+}
+
 [hidden] {
   display: none !important;
 }

@@ -30,7 +30,7 @@ export const heroReveal: Effect = (el, opts) => {
     delay: waitForPreloader ? 0 : 0.1,
   });
   timeline.from(lines, {
-    yPercent: 110,
+    yPercent: 130,
     duration,
     stagger,
     ease: 'power4.out',

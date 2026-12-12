@@ -16,10 +16,11 @@ export const splitReveal: Effect = (el, opts) => {
   const split = SplitText.create(el, {
     type: 'lines',
     mask: 'lines',
+    linesClass: 'split-line',
     autoSplit: true,
     onSplit(self) {
       return gsap.from(self.lines, {
-        yPercent: 110,
+        yPercent: 130,
         duration,
         stagger,
         ease: 'power4.out',
