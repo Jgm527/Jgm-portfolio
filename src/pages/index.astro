@@ -1,10 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
+import Hero from '../components/sections/Hero.astro';
+import Work from '../components/sections/Work.astro';
+import Where from '../components/sections/Where.astro';
+import Education from '../components/sections/Education.astro';
+import Contact from '../components/sections/Contact.astro';
+import { sections } from '../config/sections';
+
+const componentMap = { Hero, Work, Where, Education, Contact };
 ---
 
-<Base>
-  <section class="section container">
-    <h1>Portfolio</h1>
-    <p>Skeleton in progress.</p>
-  </section>
+<Base title="Javier Guisande Moreira — Developer (web, AI, automation)">
+  {
+    sections.map((section) => {
+      const Section = componentMap[section.component];
+      return <Section />;
+    })
+  }
 </Base>

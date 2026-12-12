@@ -17,6 +17,14 @@
   letter-spacing: 0.04em;
 }
 
+.todo-badge {
+  display: inline-block;
+  padding: 0.15rem 0.45rem;
+  border: 1px dashed var(--accent);
+  color: var(--accent);
+  font-size: 0.7rem;
+}
+
 .nowrap {
   white-space: nowrap;
 }

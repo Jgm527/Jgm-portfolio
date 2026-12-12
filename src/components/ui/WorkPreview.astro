@@ -1,2 +1,36 @@
 ---
+// Cursor-following preview for the work list.
+// It stays inert until the work-hover effect initialises it (phase 7).
 ---
+
+<div class="work-preview" data-work-preview aria-hidden="true">
+  <img data-work-preview-image alt="" decoding="async" />
+</div>
+
+<style>
+  .work-preview {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    width: min(22rem, 30vw);
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--bg-elev);
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .work-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: 767px), (hover: none), (pointer: coarse) {
+    .work-preview {
+      display: none;
+    }
+  }
+</style>

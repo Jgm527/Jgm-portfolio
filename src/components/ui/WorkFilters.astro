@@ -1,2 +1,65 @@
 ---
+import { copy } from '../../data/copy';
+
+const filters = [
+  { key: 'all', label: copy.work.filters.all, pressed: true },
+  { key: 'projects', label: copy.work.filters.projects, pressed: false },
+  { key: 'talks', label: copy.work.filters.talks, pressed: false },
+];
 ---
+
+<div class="work-filters" data-work-filters hidden>
+  <div class="work-filters__chips" role="group" aria-label="Filter work">
+    {
+      filters.map((filter) => (
+        <button
+          type="button"
+          class="work-filters__chip mono"
+          data-filter={filter.key}
+          aria-pressed={filter.pressed ? 'true' : 'false'}
+        >
+          {filter.label}
+        </button>
+      ))
+    }
+  </div>
+  <p class="visually-hidden" aria-live="polite" data-work-filter-status></p>
+</div>
+
+<style>
+  .work-filters {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-block: 2rem 1rem;
+  }
+
+  .work-filters__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .work-filters__chip {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--fg-muted);
+    transition:
+      color 0.2s var(--ease-out),
+      border-color 0.2s var(--ease-out);
+  }
+
+  .work-filters__chip:hover,
+  .work-filters__chip:focus-visible {
+    color: var(--fg);
+    border-color: var(--fg-muted);
+  }
+
+  .work-filters__chip[aria-pressed='true'] {
+    color: var(--bg);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+</style>

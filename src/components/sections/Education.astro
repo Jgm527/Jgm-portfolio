@@ -1,2 +1,92 @@
 ---
+import { education } from '../../data/education';
+import { copy } from '../../data/copy';
+import SectionHeading from '../ui/SectionHeading.astro';
+
+const isDev = import.meta.env.DEV;
 ---
+
+<section
+  class="education section container"
+  id="education"
+  aria-labelledby="education-title"
+>
+  <SectionHeading id="education-title" statement={copy.education.statement} />
+
+  <h3 class="education__label mono">({copy.education.formalLabel})</h3>
+  <ul class="education__list" role="list">
+    {
+      education.formal.map((entry) => (
+        <li class="education__item" data-fx="fade-up">
+          <h4 class="education__title">{entry.title}</h4>
+          {(entry.place || entry.dates) && (
+            <p class="education__meta mono">
+              {entry.place}
+              {entry.place && entry.dates && <span aria-hidden="true"> ✱ </span>}
+              {entry.dates}
+            </p>
+          )}
+          {isDev && !entry.place && <span class="todo-badge mono">TODO: school</span>}
+          {isDev && !entry.dates && (
+            <span class="todo-badge mono">TODO: start year</span>
+          )}
+          <p class="education__note">{entry.note}</p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h3 class="education__label mono">({copy.education.eventsLabel})</h3>
+  <ul class="education__list" role="list">
+    {
+      education.events.map((entry) => (
+        <li class="education__item" data-fx="fade-up">
+          <h4 class="education__title">{entry.title}</h4>
+          <p class="education__meta mono">{entry.dates}</p>
+          <p class="education__note">{entry.note}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .education__label {
+    margin-block: 4rem 1.5rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+
+  .education__list {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .education__item {
+    display: grid;
+    gap: 0.5rem;
+    padding-block: 1.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .education__item:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .education__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.5vw, 2rem);
+    font-weight: 600;
+    line-height: 1.05;
+  }
+
+  .education__meta {
+    color: var(--fg-muted);
+  }
+
+  .education__note {
+    max-width: 70ch;
+    color: var(--fg-muted);
+  }
+</style>

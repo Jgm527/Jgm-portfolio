@@ -1,7 +1,170 @@
 ---
-// Shell for phase 1. Full header (navigation, mobile menu) lands in phase 3.
+import { site } from '../config/site';
+import { sections } from '../config/sections';
+import { copy } from '../data/copy';
+
+const nav = sections.filter((section) => 'nav' in section);
 ---
 
 <header class="site-header">
-  <a class="site-header__brand mono" href="/">JAVIER GUISANDE</a>
+  <a class="site-header__brand mono" href="/">{site.shortName}</a>
+
+  <nav class="site-header__nav" id="site-menu" aria-label="Main" data-menu>
+    <ul class="site-header__list" role="list">
+      {
+        nav.map((section) => (
+          <li>
+            <a class="site-header__link mono" href={`#${section.id}`}>
+              {section.nav}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <button
+    class="site-header__toggle mono"
+    type="button"
+    aria-expanded="false"
+    aria-controls="site-menu"
+    data-menu-toggle
+    data-label-menu={copy.ui.menu}
+    data-label-close={copy.ui.close}
+  >
+    {copy.ui.menu}
+  </button>
 </header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  const links = menu ? [...menu.querySelectorAll<HTMLAnchorElement>('a')] : [];
+  const labelMenu = toggle?.dataset.labelMenu ?? 'Menu';
+  const labelClose = toggle?.dataset.labelClose ?? 'Close';
+
+  const closeMenu = () => {
+    if (!toggle || !menu) return;
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.textContent = labelMenu;
+    menu.classList.remove('is-open');
+    document.documentElement.classList.remove('menu-open');
+    toggle.focus();
+  };
+
+  toggle?.addEventListener('click', () => {
+    if (!menu) return;
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    if (open) {
+      closeMenu();
+      return;
+    }
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.textContent = labelClose;
+    menu.classList.add('is-open');
+    document.documentElement.classList.add('menu-open');
+    links[0]?.focus();
+  });
+
+  links.forEach((link) =>
+    link.addEventListener('click', () => {
+      if (menu?.classList.contains('is-open')) {
+        if (!toggle || !menu) return;
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.textContent = labelMenu;
+        menu.classList.remove('is-open');
+        document.documentElement.classList.remove('menu-open');
+      }
+    }),
+  );
+
+  document.addEventListener('keydown', (event) => {
+    if (!menu?.classList.contains('is-open')) return;
+    if (event.key === 'Escape') {
+      closeMenu();
+      return;
+    }
+    if (event.key !== 'Tab' || links.length === 0 || !toggle) return;
+    const first = links[0];
+    const last = links[links.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+</script>
+
+<style>
+  .site-header {
+    mix-blend-mode: difference;
+  }
+
+  .site-header__brand {
+    color: var(--fg);
+    letter-spacing: 0.08em;
+  }
+
+  .site-header__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .site-header__link {
+    color: var(--fg-muted);
+    transition: color 0.2s var(--ease-out);
+  }
+
+  .site-header__link:hover,
+  .site-header__link:focus-visible {
+    color: var(--fg);
+  }
+
+  .site-header__toggle {
+    display: none;
+    color: var(--fg);
+    padding: 0.25rem 0;
+  }
+
+  @media (max-width: 767px) {
+    :global(html.js) .site-header__toggle {
+      display: block;
+      position: relative;
+      z-index: 1;
+    }
+
+    :global(html.js) .site-header__nav {
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-content: center;
+      padding: var(--pad-x);
+      background: var(--bg);
+    }
+
+    :global(html.js) .site-header__nav.is-open {
+      display: grid;
+    }
+
+    :global(html.js) .site-header__list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    :global(html.js) .site-header__link {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 8vw, 4rem);
+      letter-spacing: -0.01em;
+    }
+
+    :global(html.menu-open) {
+      overflow: hidden;
+    }
+  }
+</style>

@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { copy } from '../data/copy';
+---
+
+<Base title="404 — Javier Guisande Moreira">
+  <section class="section container not-found">
+    <p class="mono not-found__code">(404)</p>
+    <h1 class="not-found__title">{copy.notFound}</h1>
+    <a class="mono not-found__link" href="/#work">← {copy.ui.allWork}</a>
+  </section>
+</Base>
+
+<style>
+  .not-found {
+    display: grid;
+    align-content: center;
+    gap: 2rem;
+    min-height: 100svh;
+  }
+
+  .not-found__code {
+    color: var(--accent);
+  }
+
+  .not-found__title {
+    max-width: 20ch;
+    font-family: var(--font-display);
+    font-size: var(--step-h2);
+    font-weight: 600;
+    line-height: 0.95;
+  }
+
+  .not-found__link {
+    color: var(--fg-muted);
+  }
+</style>

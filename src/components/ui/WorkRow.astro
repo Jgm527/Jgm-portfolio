@@ -1,2 +1,126 @@
 ---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+  index: number;
+}
+
+const { entry, index } = Astro.props;
+const { data } = entry;
+const isDev = import.meta.env.DEV;
+const preview = data.cover ? data.cover.src : '';
 ---
+
+<li
+  class="work-row"
+  data-work-row
+  data-groups={data.groups.join(' ')}
+  data-preview={preview}
+>
+  <a class="work-row__link" href={`/work/${entry.id}/`}>
+    <span class="work-row__index mono">({String(index).padStart(2, '0')})</span>
+    <span class="work-row__type mono">{data.types.join(', ')}</span>
+    <span class="work-row__year mono">{data.year}</span>
+    <span class="work-row__title">{data.title}</span>
+    <span class="work-row__one-liner">{data.oneLiner}</span>
+    <span class="work-row__arrow" aria-hidden="true">→</span>
+  </a>
+  {
+    isDev && data.draft && (
+      <p class="work-row__draft mono">
+        DRAFT <span aria-hidden="true">✱</span> {data.editorNote}
+      </p>
+    )
+  }
+</li>
+
+<style>
+  .work-row {
+    border-top: 1px solid var(--line);
+  }
+
+  .work-row:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .work-row__link {
+    display: grid;
+    grid-template-columns: 4rem 10rem 5rem minmax(0, 1.4fr) minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 1.5rem;
+  }
+
+  .work-row__index,
+  .work-row__type,
+  .work-row__year {
+    color: var(--fg-muted);
+  }
+
+  .work-row__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1;
+    transition: transform 0.4s var(--ease-out);
+  }
+
+  .work-row__one-liner {
+    color: var(--fg-muted);
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .work-row__arrow {
+    justify-self: end;
+    font-size: 1.5rem;
+    transition: transform 0.4s var(--ease-out);
+  }
+
+  .work-row__link:hover .work-row__arrow,
+  .work-row__link:focus-visible .work-row__arrow {
+    transform: translateX(0.35rem);
+  }
+
+  .work-row__draft {
+    margin: 0 0 1rem;
+    color: var(--accent);
+  }
+
+  @media (max-width: 900px) {
+    .work-row__link {
+      grid-template-columns: 3rem 1fr auto;
+      grid-template-areas:
+        'index type year'
+        'title title title'
+        'liner liner liner';
+      row-gap: 0.5rem;
+    }
+
+    .work-row__index {
+      grid-area: index;
+    }
+
+    .work-row__type {
+      grid-area: type;
+    }
+
+    .work-row__year {
+      grid-area: year;
+      justify-self: end;
+    }
+
+    .work-row__title {
+      grid-area: title;
+    }
+
+    .work-row__one-liner {
+      grid-area: liner;
+    }
+
+    .work-row__arrow {
+      display: none;
+    }
+  }
+</style>

@@ -1,2 +1,21 @@
 ---
+interface Props {
+  statement: string;
+  id?: string;
+}
+
+const { statement, id } = Astro.props;
 ---
+
+<h2 class="section-heading" id={id} data-fx="split-reveal">{statement}</h2>
+
+<style>
+  .section-heading {
+    font-family: var(--font-display);
+    font-size: var(--step-h2);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    max-width: 18ch;
+  }
+</style>

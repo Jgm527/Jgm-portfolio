@@ -1,7 +1,21 @@
 ---
-// Shell for phase 1. Footer content lands in phase 3.
+import { copy } from '../data/copy';
 ---
 
-<footer class="site-footer">
-  <p class="mono">© 2026 Javier Guisande Moreira</p>
+<footer class="site-footer container">
+  <p class="mono">{copy.footer}</p>
+  {
+    copy.footerStackNote && <p class="site-footer__note mono">{copy.footerStackNote}</p>
+  }
 </footer>
+
+<style>
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    color: var(--fg-muted);
+    border-top: 1px solid var(--line);
+  }
+</style>

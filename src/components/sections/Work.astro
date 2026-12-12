@@ -1,2 +1,42 @@
 ---
+import { getCollection } from 'astro:content';
+import { copy } from '../../data/copy';
+import SectionHeading from '../ui/SectionHeading.astro';
+import WorkFilters from '../ui/WorkFilters.astro';
+import WorkPreview from '../ui/WorkPreview.astro';
+import WorkRow from '../ui/WorkRow.astro';
+
+const entries = (await getCollection('work'))
+  .filter((entry) => import.meta.env.DEV || !entry.data.draft)
+  .sort((a, b) => a.data.order - b.data.order);
 ---
+
+<section class="work section container" id="work" aria-labelledby="work-title">
+  <SectionHeading id="work-title" statement={copy.work.statement} />
+  <p class="work__intro prose-width" data-fx="fade-up">{copy.work.intro}</p>
+
+  <WorkFilters />
+
+  <ul class="work__list" role="list">
+    {
+      entries.map((entry, index) => (
+        <WorkRow entry={entry} index={index + 1} />
+      ))
+    }
+  </ul>
+
+  <WorkPreview />
+</section>
+
+<style>
+  .work__intro {
+    margin-block: 2rem 1rem;
+    color: var(--fg-muted);
+  }
+
+  .work__list {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+</style>

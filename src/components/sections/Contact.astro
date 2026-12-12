@@ -1,2 +1,139 @@
 ---
+import { site } from '../../config/site';
+import { copy } from '../../data/copy';
+
+const isDev = import.meta.env.DEV;
+const links = [
+  site.links.github && { label: 'GitHub', href: site.links.github },
+  site.links.linkedin && { label: 'LinkedIn', href: site.links.linkedin },
+].filter((link): link is { label: string; href: string } => Boolean(link));
 ---
+
+<section
+  class="contact section container"
+  id="contact"
+  aria-labelledby="contact-title"
+>
+  <h2 class="contact__statement" id="contact-title" data-fx="split-reveal">
+    {copy.contact.statement}
+  </h2>
+  <p class="contact__subline">{copy.contact.subline}</p>
+
+  {
+    site.email ? (
+      <div class="contact__email-row">
+        <a class="contact__email" href={`mailto:${site.email}`}>
+          {site.email}
+        </a>
+        <button class="contact__copy mono" type="button" data-copy-email={site.email}>
+          {copy.contact.copyButton}
+        </button>
+        <p class="visually-hidden" aria-live="polite" data-copy-status></p>
+      </div>
+    ) : (
+      isDev && <span class="todo-badge mono">TODO: email address</span>
+    )
+  }
+
+  <div class="contact__links">
+    {
+      links.map((link) => (
+        <a class="contact__link mono" href={link.href}>
+          {link.label} ↗
+        </a>
+      ))
+    }
+    {isDev && !site.links.github && (
+      <span class="todo-badge mono">TODO: GitHub URL</span>
+    )}
+    {isDev && !site.links.linkedin && (
+      <span class="todo-badge mono">TODO: LinkedIn URL</span>
+    )}
+    {
+      site.cv ? (
+        <a class="contact__link mono" href={site.cv}>
+          {copy.contact.cv}
+        </a>
+      ) : (
+        isDev && <span class="todo-badge mono">TODO: CV</span>
+      )
+    }
+  </div>
+</section>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+  const status = document.querySelector<HTMLElement>('[data-copy-status]');
+
+  button?.addEventListener('click', async () => {
+    const email = button.dataset.copyEmail;
+    if (!email) return;
+    try {
+      await navigator.clipboard.writeText(email);
+      if (status) status.textContent = 'Email copied';
+    } catch {
+      if (status) status.textContent = 'Could not copy the email';
+    }
+  });
+</script>
+
+<style>
+  .contact__statement {
+    max-width: 16ch;
+    font-family: var(--font-display);
+    font-size: var(--step-h2);
+    font-weight: 600;
+    line-height: 0.95;
+  }
+
+  .contact__subline {
+    margin-block: 2rem;
+    color: var(--fg-muted);
+  }
+
+  .contact__email-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 1rem 2rem;
+    margin-block: 3rem;
+  }
+
+  .contact__email {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 5vw, 4.5rem);
+    font-weight: 600;
+    line-height: 1;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size 0.5s var(--ease-out);
+  }
+
+  .contact__email:hover,
+  .contact__email:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  .contact__copy {
+    color: var(--accent);
+  }
+
+  .contact__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+  }
+
+  .contact__link {
+    color: var(--fg-muted);
+    transition: color 0.2s var(--ease-out);
+  }
+
+  .contact__link:hover,
+  .contact__link:focus-visible {
+    color: var(--fg);
+  }
+</style>
