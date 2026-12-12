@@ -4,6 +4,8 @@ import { sections } from '../config/sections';
 import { copy } from '../data/copy';
 
 const nav = sections.filter((section) => 'nav' in section);
+const isHome = Astro.url.pathname === '/';
+const navHref = (id: string) => (isHome ? `#${id}` : `/#${id}`);
 ---
 
 <header class="site-header" data-fx="header-auto-hide">
@@ -15,7 +17,7 @@ const nav = sections.filter((section) => 'nav' in section);
     <ul class="site-header__list" role="list">
       {nav.map((section) => (
         <li>
-          <a class="site-header__link mono" href={`#${section.id}`}>
+          <a class="site-header__link mono" href={navHref(section.id)}>
             {section.nav}
           </a>
         </li>
