@@ -7,7 +7,7 @@ interface Props {
 const { statement, id } = Astro.props;
 ---
 
-<h2 class="section-heading" id={id} data-fx="split-reveal">{statement}</h2>
+<h2 class="section-heading" id={id} data-fx="split-reveal" data-fx-hide>{statement}</h2>
 
 <style>
   .section-heading {

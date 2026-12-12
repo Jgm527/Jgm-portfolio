@@ -1,2 +1,38 @@
 ---
+import { site } from '../config/site';
 ---
+
+<div class="preloader" data-fx="preloader" aria-hidden="true">
+  <p class="preloader__name">{site.shortName}</p>
+  <p class="preloader__counter mono" data-preloader-counter>000</p>
+</div>
+
+<style>
+  .preloader {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-preloader);
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--pad-x);
+    background: var(--bg);
+  }
+
+  :global(html.preload-active) .preloader {
+    display: flex;
+  }
+
+  .preloader__name {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 6vw, 5rem);
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .preloader__counter {
+    align-self: flex-end;
+    font-size: clamp(2rem, 8vw, 6rem);
+    color: var(--accent);
+  }
+</style>

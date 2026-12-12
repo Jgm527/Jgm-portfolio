@@ -25,7 +25,7 @@ const { data } = entry;
       {data.year}
     </p>
 
-    <h1 class="case-study__title" data-fx="split-reveal">{data.title}</h1>
+    <h1 class="case-study__title" data-fx="split-reveal" data-fx-hide>{data.title}</h1>
     <p class="case-study__hook">{data.hook}</p>
 
     <Snapshot entry={entry} />

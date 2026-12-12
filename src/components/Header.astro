@@ -6,7 +6,7 @@ import { copy } from '../data/copy';
 const nav = sections.filter((section) => 'nav' in section);
 ---
 
-<header class="site-header">
+<header class="site-header" data-fx="header-auto-hide">
   <a class="site-header__brand mono" href="/">{site.shortName}</a>
 
   <nav class="site-header__nav" id="site-menu" aria-label="Main" data-menu>

@@ -56,6 +56,25 @@ export function initMotion(): void {
       };
       const settings = motionConfig.effects as EffectSettings;
 
+      // Never leave content hidden when its effect is disabled or missing.
+      document.querySelectorAll<HTMLElement>('[data-fx-hide]').forEach((el) => {
+        const names = splitNames(el.dataset.fx);
+        const willReveal = names.some(
+          (name) =>
+            settings[name]?.enabled !== false && Boolean(registry[name]),
+        );
+        if (!willReveal) el.removeAttribute('data-fx-hide');
+      });
+
+      // If the preloader effect is off, release anything waiting on it.
+      if (
+        root.classList.contains('preload-active') &&
+        settings.preloader?.enabled === false
+      ) {
+        root.classList.remove('preload-active');
+        document.dispatchEvent(new CustomEvent('preloader:done'));
+      }
+
       document.querySelectorAll<HTMLElement>('[data-fx]').forEach((el) => {
         for (const name of splitNames(el.dataset.fx)) {
           if (settings[name]?.enabled === false) continue;

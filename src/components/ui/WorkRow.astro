@@ -66,6 +66,10 @@ const preview = data.cover ? data.cover.src : '';
     transition: transform 0.4s var(--ease-out);
   }
 
+  .work-row.is-active .work-row__title {
+    transform: translateX(1ch);
+  }
+
   .work-row__one-liner {
     color: var(--fg-muted);
     font-size: 0.95rem;

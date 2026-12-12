@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Preloader from '../components/Preloader.astro';
 import Hero from '../components/sections/Hero.astro';
 import Work from '../components/sections/Work.astro';
 import Where from '../components/sections/Where.astro';
@@ -11,6 +12,7 @@ const componentMap = { Hero, Work, Where, Education, Contact };
 ---
 
 <Base title="Javier Guisande Moreira — Developer (web, AI, automation)">
+  <Preloader />
   {
     sections.map((section) => {
       const Section = componentMap[section.component];

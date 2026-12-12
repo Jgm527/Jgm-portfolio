@@ -72,7 +72,6 @@ h4 {
   font-family: var(--font-display);
   font-weight: 600;
   line-height: 0.95;
-  text-wrap: balance;
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -7,7 +7,13 @@ const metaParts = [site.role, site.location, site.availability].filter(
 ---
 
 <section class="hero container" aria-labelledby="hero-title">
-  <h1 class="hero__title" id="hero-title" data-fx="hero-reveal stretch">
+  <h1
+    class="hero__title"
+    id="hero-title"
+    data-fx="hero-reveal stretch"
+    data-fx-hide
+    data-fx-rest=".hero__subline, .hero__meta, .hero__cta"
+  >
     {
       site.heroLines.map((line) => (
         <span class="hero__line">
@@ -17,7 +23,7 @@ const metaParts = [site.role, site.location, site.availability].filter(
     }
   </h1>
 
-  <p class="hero__subline" data-fx="fade-up">{site.subline}</p>
+  <p class="hero__subline">{site.subline}</p>
 
   <div class="hero__bottom">
     <p class="hero__meta mono">

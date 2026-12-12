@@ -17,7 +17,13 @@ const entries = (await getCollection('work'))
 
   <WorkFilters />
 
-  <ul class="work__list" role="list">
+  <ul
+    class="work__list"
+    role="list"
+    data-fx="work-hover fade-up"
+    data-fx-children="[data-work-row]"
+    data-fx-stagger="0.06"
+  >
     {
       entries.map((entry, index) => (
         <WorkRow entry={entry} index={index + 1} />

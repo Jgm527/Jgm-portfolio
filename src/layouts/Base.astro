@@ -22,7 +22,7 @@ const { title, description } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" data-theme={site.theme}>
+<html lang="en" data-theme={site.theme} data-preloader={site.flags.preloader ? 'true' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -30,6 +30,25 @@ const { title, description } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script is:inline>
       document.documentElement.classList.add('js');
+    </script>
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        if (root.dataset.preloader !== 'true') return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        try {
+          if (!sessionStorage.getItem('preloader-seen')) {
+            root.classList.add('preload-active');
+            window.setTimeout(() => {
+              if (!root.classList.contains('preload-active')) return;
+              root.classList.remove('preload-active');
+              document.dispatchEvent(new CustomEvent('preloader:done'));
+            }, 4000);
+          }
+        } catch {
+          /* storage can be blocked */
+        }
+      })();
     </script>
     <script is:inline>
       (() => {
