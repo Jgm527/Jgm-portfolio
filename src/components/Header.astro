@@ -25,17 +25,55 @@ const nav = sections.filter((section) => 'nav' in section);
 
   <div class="site-header__actions">
     <button
-      class="site-header__theme mono"
+      class="site-header__theme"
       type="button"
       data-theme-toggle
-      data-label-light={copy.ui.theme.light}
-      data-label-dark={copy.ui.theme.dark}
       data-aria-light={copy.ui.theme.toLight}
       data-aria-dark={copy.ui.theme.toDark}
       aria-label={copy.ui.theme.toLight}
       aria-pressed="false"
     >
-      {copy.ui.theme.light}
+      <svg
+        class="site-header__theme-icon site-header__theme-sun"
+        viewBox="0 0 16 16"
+        width="16"
+        height="16"
+        aria-hidden="true"
+        focusable="false"
+        shape-rendering="crispEdges"
+        fill="currentColor"
+      >
+        <rect x="7" y="1" width="2" height="3"></rect>
+        <rect x="7" y="12" width="2" height="3"></rect>
+        <rect x="1" y="7" width="3" height="2"></rect>
+        <rect x="12" y="7" width="3" height="2"></rect>
+        <rect x="3" y="3" width="2" height="2"></rect>
+        <rect x="11" y="3" width="2" height="2"></rect>
+        <rect x="3" y="11" width="2" height="2"></rect>
+        <rect x="11" y="11" width="2" height="2"></rect>
+        <rect x="6" y="5" width="4" height="6"></rect>
+        <rect x="5" y="6" width="6" height="4"></rect>
+      </svg>
+      <svg
+        class="site-header__theme-icon site-header__theme-moon"
+        viewBox="0 0 16 16"
+        width="16"
+        height="16"
+        aria-hidden="true"
+        focusable="false"
+        shape-rendering="crispEdges"
+        fill="currentColor"
+      >
+        <rect x="7" y="2" width="4" height="1"></rect>
+        <rect x="6" y="3" width="5" height="1"></rect>
+        <rect x="5" y="4" width="5" height="1"></rect>
+        <rect x="5" y="5" width="4" height="1"></rect>
+        <rect x="4" y="6" width="4" height="3"></rect>
+        <rect x="5" y="9" width="4" height="1"></rect>
+        <rect x="5" y="10" width="5" height="1"></rect>
+        <rect x="6" y="11" width="5" height="1"></rect>
+        <rect x="7" y="12" width="4" height="1"></rect>
+      </svg>
     </button>
 
     <button
@@ -130,15 +168,12 @@ const nav = sections.filter((section) => 'nav' in section);
   const metaTheme = document.querySelector<HTMLMetaElement>(
     'meta[name="theme-color"]',
   );
-  const labelLight = themeToggle?.dataset.labelLight ?? 'Light';
-  const labelDark = themeToggle?.dataset.labelDark ?? 'Dark';
   const ariaLight = themeToggle?.dataset.ariaLight ?? 'Switch to light theme';
   const ariaDark = themeToggle?.dataset.ariaDark ?? 'Switch to dark theme';
 
   const renderThemeToggle = (mode: string) => {
     if (themeToggle) {
       const isLight = mode === 'light';
-      themeToggle.textContent = isLight ? labelDark : labelLight;
       themeToggle.setAttribute('aria-pressed', String(isLight));
       themeToggle.setAttribute('aria-label', isLight ? ariaDark : ariaLight);
     }
@@ -185,25 +220,38 @@ const nav = sections.filter((section) => 'nav' in section);
 
   .site-header__theme {
     display: none;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 0.8rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
     color: var(--fg-muted);
-    transition:
-      color 0.2s var(--ease-out),
-      border-color 0.2s var(--ease-out);
+    transition: color 0.2s var(--ease-out);
   }
 
   :global(html.js) .site-header__theme {
-    display: inline-flex;
+    display: inline-grid;
   }
 
   .site-header__theme:hover,
   .site-header__theme:focus-visible {
     color: var(--fg);
-    border-color: var(--fg-muted);
+  }
+
+  .site-header__theme-icon {
+    display: block;
+  }
+
+  .site-header__theme-moon {
+    display: none;
+  }
+
+  :global(html[data-mode='light']) .site-header__theme-sun {
+    display: none;
+  }
+
+  :global(html[data-mode='light']) .site-header__theme-moon {
+    display: block;
   }
 
   .site-header__list {

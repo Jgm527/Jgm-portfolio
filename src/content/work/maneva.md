@@ -6,7 +6,7 @@ types: [Project, Competition]
 year: 2026
 oneLiner: AI agents that run a hair salon. 1st place at InnovaTech FP 2026.
 hook: Book a haircut by just asking
-role: Automation (n8n), QA and deployment
+role: Database, WhatsApp booking and project defence
 team: 4 people   # TODO: add names and links
 timeline: November 2025 – May 2026 (final delivery 22 May 2026); still in development
 stack: [React Native, Expo, TypeScript, Supabase, PostgreSQL, n8n, DeepSeek, GPT-4o, Whisper, TTS]
@@ -26,13 +26,13 @@ Maneva is a management SaaS for hair salons, built around AI agents. Clients can
 
 ## My part
 
-I owned the automation layer, QA and deployment. I used self-hosted n8n to orchestrate the platform’s automations and made sure everything was tested and shipped.
+I worked on the database and on booking through channels outside the app, such as WhatsApp. I also helped prepare and deliver the project defence. As in any four-person team I touched other areas too, the interface and parts of the backend among them, but to a lesser extent.
 
 ## Key decisions
 
-- n8n to orchestrate the automation. <!-- TODO: why n8n? One or two sentences in his own words -->
 - Supabase as the backend: PostgreSQL, authentication and edge functions in one service.
 - DeepSeek and GPT-4o for the language models, with Whisper and text-to-speech for voice.
+- n8n to orchestrate the automation. <!-- TODO: why n8n? One or two sentences in his own words -->
 - A freemium model with three tiers: €0, €12 and €30.
 
 ## Result

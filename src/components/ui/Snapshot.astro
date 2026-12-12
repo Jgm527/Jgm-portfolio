@@ -8,22 +8,38 @@ interface Props {
 const { entry } = Astro.props;
 const { data } = entry;
 
-const rows = [
+interface Row {
+  label: string;
+  value?: string | null;
+  values?: string[];
+  wide?: boolean;
+}
+
+const rows: Row[] = [
   { label: 'Role', value: data.role },
-  { label: 'Team', value: data.team },
   { label: 'Timeline', value: data.timeline },
-  { label: 'Stack', value: data.stack.join(', ') || null },
+  { label: 'Stack', values: data.stack, wide: true },
   { label: 'Status', value: data.status },
   { label: 'Recognition', value: data.recognition },
-  ...data.facts,
-].filter((row) => row.value);
+  ...data.facts.map((fact) => ({ label: fact.label, value: fact.value })),
+].filter((row) => (row.values ? row.values.length > 0 : Boolean(row.value)));
 ---
 
 <dl class="snapshot">
   {rows.map((row) => (
-    <div class="snapshot__row">
+    <div class:list={['snapshot__row', { 'snapshot__row--wide': row.wide }]}>
       <dt class="snapshot__label mono">{row.label}</dt>
-      <dd class="snapshot__value">{row.value}</dd>
+      <dd class="snapshot__value">
+        {row.values ? (
+          <ul class="snapshot__chips" role="list">
+            {row.values.map((value) => (
+              <li class="snapshot__chip mono">{value}</li>
+            ))}
+          </ul>
+        ) : (
+          row.value
+        )}
+      </dd>
     </div>
   ))}
 </dl>
@@ -44,6 +60,10 @@ const rows = [
     border-bottom: 1px solid var(--line);
   }
 
+  .snapshot__row--wide {
+    grid-column: 1 / -1;
+  }
+
   .snapshot__label {
     color: var(--fg-muted);
   }
@@ -51,5 +71,21 @@ const rows = [
   .snapshot__value {
     margin: 0;
     line-height: 1.4;
+  }
+
+  .snapshot__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.5rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .snapshot__chip {
+    padding: 0.15rem 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--fg-muted);
   }
 </style>
