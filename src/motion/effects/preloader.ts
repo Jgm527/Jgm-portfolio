@@ -6,8 +6,9 @@ const timing = motionConfig.preloader;
 
 /**
  * First-visit preloader: the outlined name fills from the bottom like liquid
- * while the counter climbs, then the name flies into the header brand slot
- * and the overlay leaves. Emits "preloader:done" when everything is out.
+ * while the counter climbs. On completion the name morphs into the header
+ * brand slot (same font, size and colour at the end) and the backdrop leaves,
+ * so the handover is invisible. Emits "preloader:done" when it is out.
  */
 export const preloader: Effect = (el) => {
   const root = document.documentElement;
@@ -16,6 +17,7 @@ export const preloader: Effect = (el) => {
   const counter = el.querySelector<HTMLElement>('[data-preloader-counter]');
   const fill = el.querySelector<HTMLElement>('[data-preloader-fill]');
   const name = el.querySelector<HTMLElement>('[data-preloader-name]');
+  const backdrop = el.querySelector<HTMLElement>('[data-preloader-bg]');
   const brand = document.querySelector<HTMLElement>('[data-header-brand]');
 
   const state = { value: 0 };
@@ -40,14 +42,16 @@ export const preloader: Effect = (el) => {
     }
   };
 
+  const done = () => {
+    root.classList.remove('preload-active');
+    el.setAttribute('aria-hidden', 'true');
+    document.dispatchEvent(new CustomEvent('preloader:done'));
+  };
+
   const exit = () => {
-    const timeline = gsap.timeline({
-      onComplete: () => {
-        root.classList.remove('preload-active');
-        el.setAttribute('aria-hidden', 'true');
-        document.dispatchEvent(new CustomEvent('preloader:done'));
-      },
-    });
+    const timeline = gsap.timeline({ onComplete: done });
+    const brandColor =
+      getComputedStyle(root).getPropertyValue('--fg').trim() || '#f2efe9';
 
     if (counter) {
       timeline.to(counter, { opacity: 0, duration: 0.2 }, 0);
@@ -56,7 +60,10 @@ export const preloader: Effect = (el) => {
     const nameRect = name?.getBoundingClientRect();
     const brandRect = brand?.getBoundingClientRect();
 
-    if (name && nameRect && brandRect && brandRect.height > 0) {
+    if (name && nameRect && brand && brandRect && brandRect.height > 0) {
+      // Hide the real brand while the flying name covers its exact slot.
+      brand.style.visibility = 'hidden';
+
       timeline.to(
         name,
         {
@@ -64,25 +71,45 @@ export const preloader: Effect = (el) => {
           y: brandRect.top - nameRect.top,
           scale: brandRect.height / nameRect.height,
           transformOrigin: '0 0',
-          duration: 0.6,
+          duration: 0.65,
           ease: 'power4.inOut',
         },
         0.1,
       );
-      timeline.to(name, { opacity: 0, duration: 0.15 }, '>-0.05');
-      timeline.to(
-        el,
-        { yPercent: -100, duration: 0.5, ease: 'power4.inOut' },
-        '>-0.05',
+      if (fill) {
+        timeline.to(
+          fill,
+          { color: brandColor, duration: 0.65, ease: 'power2.inOut' },
+          0.1,
+        );
+      }
+
+      // Slide only the backdrop: the name stays pinned over the brand.
+      if (backdrop) {
+        timeline.to(
+          backdrop,
+          { yPercent: -100, duration: 0.55, ease: 'power4.inOut' },
+          0.75,
+        );
+      }
+
+      // Swap in the same frame: identical text, font, size and position.
+      timeline.call(
+        () => {
+          brand.style.visibility = '';
+          name.style.visibility = 'hidden';
+        },
+        [],
+        1.3,
       );
     } else {
       if (name) {
         timeline.to(name, { opacity: 0, duration: 0.3 }, 0.1);
       }
       timeline.to(
-        el,
+        backdrop ?? el,
         { yPercent: -100, duration: 0.5, ease: 'power4.inOut' },
-        0.5,
+        0.4,
       );
     }
   };

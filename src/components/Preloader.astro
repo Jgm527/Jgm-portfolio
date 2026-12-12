@@ -3,6 +3,7 @@ import { site } from '../config/site';
 ---
 
 <div class="preloader" data-fx="preloader" aria-hidden="true">
+  <div class="preloader__bg" data-preloader-bg></div>
   <div class="preloader__inner">
     <p class="preloader__name" data-preloader-name>
       <span class="preloader__outline" aria-hidden="true">
@@ -26,14 +27,20 @@ import { site } from '../config/site';
     display: none;
     place-items: center;
     padding: var(--pad-x);
-    background: var(--bg);
   }
 
   :global(html.preload-active) .preloader {
     display: grid;
   }
 
+  .preloader__bg {
+    position: absolute;
+    inset: 0;
+    background: var(--bg);
+  }
+
   .preloader__inner {
+    position: relative;
     display: grid;
     justify-items: center;
     gap: 1.25rem;

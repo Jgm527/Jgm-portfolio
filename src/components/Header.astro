@@ -7,7 +7,7 @@ const nav = sections.filter((section) => 'nav' in section);
 ---
 
 <header class="site-header" data-fx="header-auto-hide">
-  <a class="site-header__brand mono" href="/" data-header-brand>
+  <a class="site-header__brand" href="/" data-header-brand>
     {site.shortName}
   </a>
 
@@ -108,13 +108,13 @@ const nav = sections.filter((section) => 'nav' in section);
 </script>
 
 <style>
-  .site-header {
-    mix-blend-mode: difference;
-  }
-
   .site-header__brand {
     color: var(--fg);
-    letter-spacing: 0.08em;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 0.9;
+    letter-spacing: -0.01em;
   }
 
   .site-header__list {
