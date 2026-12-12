@@ -25,6 +25,9 @@ export const workFilter: Effect = (el) => {
     if (key === active) return;
     active = key;
 
+    // Reset any hover state before rows start moving.
+    document.dispatchEvent(new CustomEvent('work:filter'));
+
     buttons.forEach((button) => {
       button.setAttribute(
         'aria-pressed',
@@ -53,17 +56,19 @@ export const workFilter: Effect = (el) => {
     transition = gsap.timeline({
       onComplete: () => {
         transition = null;
+        if (list) list.style.pointerEvents = '';
         ScrollTrigger.refresh();
       },
     });
 
     if (list) {
+      list.style.pointerEvents = 'none';
       transition.fromTo(
         list,
         { height: fromHeight },
         {
           height: toHeight,
-          duration: 0.6,
+          duration: 0.55,
           ease: 'power3.inOut',
           clearProps: 'height',
         },
@@ -73,10 +78,8 @@ export const workFilter: Effect = (el) => {
 
     transition.add(
       Flip.from(state, {
-        duration: 0.6,
+        duration: 0.55,
         ease: 'power3.inOut',
-        absolute: true,
-        stagger: 0.02,
       }),
       0,
     );

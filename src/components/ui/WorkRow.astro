@@ -126,7 +126,8 @@ const preview = data.cover ? data.cover.src : '';
 
   .work-row__one-liner {
     color: var(--fg-muted);
-    transition: opacity 0.25s var(--ease-out);
+    /* Unhover: wait for the hook to leave before coming back. */
+    transition: opacity 0.18s var(--ease-out) 0.2s;
   }
 
   .work-row__hook {
@@ -134,19 +135,22 @@ const preview = data.cover ? data.cover.src : '';
     font-weight: 500;
     opacity: 0;
     transform: translateY(0.4rem);
+    /* Unhover: leave first. */
     transition:
-      opacity 0.3s var(--ease-out),
-      transform 0.45s var(--ease-out);
+      opacity 0.15s var(--ease-out) 0s,
+      transform 0.3s var(--ease-out) 0s;
   }
 
   .work-row__link:is(:hover, :focus-visible) .work-row__one-liner {
     opacity: 0;
+    /* Hover: leave first, the hook starts only when this is fully hidden. */
+    transition-delay: 0s;
   }
 
   .work-row__link:is(:hover, :focus-visible) .work-row__hook {
     opacity: 1;
     transform: none;
-    transition-delay: 0.15s;
+    transition-delay: 0.22s;
   }
 
   .work-row__arrow {

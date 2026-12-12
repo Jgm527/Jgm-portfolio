@@ -78,7 +78,11 @@ export const workHover: Effect = (el, _opts, ctx) => {
     });
   });
 
+  const onFilter = () => hide();
+  document.addEventListener('work:filter', onFilter);
+
   return () => {
+    document.removeEventListener('work:filter', onFilter);
     window.removeEventListener('pointermove', onPointerMove);
     offs.forEach((off) => off());
     gsap.killTweensOf(preview);
