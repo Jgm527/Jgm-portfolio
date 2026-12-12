@@ -71,7 +71,7 @@ h3,
 h4 {
   font-family: var(--font-display);
   font-weight: 600;
-  line-height: 0.95;
+  line-height: 1.05;
 }
 
 @media (prefers-reduced-motion: no-preference) {

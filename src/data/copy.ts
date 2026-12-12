@@ -19,8 +19,9 @@ export const copy = {
     eventsLabel: 'Events attended',
   },
   contact: {
-    statement: 'Got something half-built? Let’s finish it.',
-    subline: 'The fastest way to reach me is email. I’m based in Vigo, Spain.',
+    statement: 'Big on ideas? Let’s team up.',
+    subline:
+      'Based in Vigo, Spain. Available for projects and opportunities worldwide. Say hello by email.',
     availabilityNote: null, // TODO: 'open to remote / relocation'
     copyButton: 'Copy email →',
     copied: 'Email copied',
