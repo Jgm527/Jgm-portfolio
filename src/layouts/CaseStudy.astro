@@ -1,2 +1,98 @@
 ---
+import type { CollectionEntry } from 'astro:content';
+import Base from './Base.astro';
+import MediaFigure from '../components/ui/MediaFigure.astro';
+import NextProject from '../components/ui/NextProject.astro';
+import Prose from '../components/ui/Prose.astro';
+import Snapshot from '../components/ui/Snapshot.astro';
+import { copy } from '../data/copy';
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+  next: CollectionEntry<'work'>;
+}
+
+const { entry, next } = Astro.props;
+const { data } = entry;
 ---
+
+<Base title={`${data.title} — Javier Guisande Moreira`} description={data.oneLiner}>
+  <article class="case-study container">
+    <a class="case-study__back mono" href="/#work">← {copy.ui.back}</a>
+
+    <p class="case-study__meta mono">
+      {data.types.join(', ')} <span aria-hidden="true">✱</span>
+      {data.year}
+    </p>
+
+    <h1 class="case-study__title" data-fx="split-reveal">{data.title}</h1>
+    <p class="case-study__hook">{data.hook}</p>
+
+    <Snapshot entry={entry} />
+    <MediaFigure entry={entry} />
+
+    <Prose>
+      <slot />
+    </Prose>
+
+    {
+      data.links.length > 0 && (
+        <ul class="case-study__links" role="list">
+          {data.links.map((link) => (
+            <li>
+              <a class="mono" href={link.url}>
+                {link.label} ↗
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    <NextProject entry={next} />
+  </article>
+</Base>
+
+<style>
+  .case-study {
+    padding-block: 8rem 4rem;
+  }
+
+  .case-study__back {
+    display: inline-block;
+    margin-bottom: 3rem;
+    color: var(--fg-muted);
+  }
+
+  .case-study__meta {
+    color: var(--fg-muted);
+  }
+
+  .case-study__title {
+    margin-block: 1rem;
+    font-family: var(--font-display);
+    font-size: var(--step-display);
+    font-weight: 600;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+  }
+
+  .case-study__hook {
+    max-width: 44ch;
+    font-size: var(--step-lead);
+    line-height: 1.35;
+  }
+
+  .case-study__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    padding: 0;
+    margin-block: 3rem;
+    list-style: none;
+  }
+
+  .case-study__links a {
+    color: var(--accent);
+  }
+</style>

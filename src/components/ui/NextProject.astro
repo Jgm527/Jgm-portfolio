@@ -1,2 +1,42 @@
 ---
+import type { CollectionEntry } from 'astro:content';
+import { copy } from '../../data/copy';
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+}
+
+const { entry } = Astro.props;
 ---
+
+<a class="next-project" href={`/work/${entry.id}/`}>
+  <span class="next-project__label mono">{copy.ui.next}</span>
+  <span class="next-project__title">{entry.data.title}</span>
+</a>
+
+<style>
+  .next-project {
+    display: grid;
+    gap: 0.75rem;
+    margin-block: 6rem 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .next-project__label {
+    color: var(--fg-muted);
+  }
+
+  .next-project__title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 6vw, 5rem);
+    font-weight: 600;
+    line-height: 0.95;
+    transition: color 0.2s var(--ease-out);
+  }
+
+  .next-project:hover .next-project__title,
+  .next-project:focus-visible .next-project__title {
+    color: var(--accent);
+  }
+</style>
