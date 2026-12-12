@@ -17,7 +17,7 @@ draft: false
 
 ## The problem
 
-Model a European airline properly in a relational database, then justify and carry out a move to NoSQL, and prove that it works with a real application on top.
+Model European airlines properly in a relational database, several airlines with some owned by others, then justify and carry out a move to NoSQL, and prove that it works with a real application on top.
 
 ## What I built
 
