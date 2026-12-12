@@ -1,4 +1,6 @@
 ---
+import { site } from '../config/site';
+
 interface Props {
   title?: string;
   description?: string;
@@ -6,23 +8,46 @@ interface Props {
 }
 
 const {
-  title = 'Javier Guisande Moreira — Developer',
-  description = 'Developer in Vigo, Spain, building across web, AI and automation.',
-  image = '/og/default.png',
+  title = site.seo.title,
+  description = site.seo.description,
+  image = site.seo.ogImage,
 } = Astro.props;
 
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : null;
+const imageUrl = Astro.site ? new URL(image, Astro.site) : image;
+
+const sameAs = [site.links.github, site.links.linkedin].filter(
+  (link): link is string => Boolean(link),
+);
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: site.role,
+  description: site.seo.description,
+  ...(canonical ? { url: canonical.toString() } : {}),
+  ...(site.email ? { email: `mailto:${site.email}` } : {}),
+  ...(sameAs.length ? { sameAs } : {}),
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Vigo',
+    addressCountry: 'ES',
+  },
+};
 ---
 
 <title>{title}</title>
 <meta name="description" content={description} />
 {canonical && <link rel="canonical" href={canonical} />}
 <meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={image} />
+<meta property="og:image" content={imageUrl} />
 {canonical && <meta property="og:url" content={canonical} />}
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-<meta name="twitter:image" content={image} />
+<meta name="twitter:image" content={imageUrl} />
+<script type="application/ld+json" set:html={JSON.stringify(person)} />

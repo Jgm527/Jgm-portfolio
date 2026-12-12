@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+# TODO: after deploy, add: Sitemap: https://<domain>/sitemap-index.xml
