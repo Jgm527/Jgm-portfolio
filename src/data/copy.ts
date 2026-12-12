@@ -31,6 +31,12 @@ export const copy = {
     skipToContent: 'Skip to content',
     menu: 'Menu',
     close: 'Close',
+    theme: {
+      light: 'Light',
+      dark: 'Dark',
+      toLight: 'Switch to light theme',
+      toDark: 'Switch to dark theme',
+    },
     next: 'Next project →',
     back: 'Back to all work',
     allWork: 'All work',

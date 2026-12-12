@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * WCAG contrast audit for every theme preset.
+ * WCAG contrast audit for every theme preset, in dark and light mode.
  * Parses src/styles/tokens.css, computes contrast ratios and fails
  * when a text/background pair drops below its AA threshold.
  *
@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 const tokensPath = fileURLToPath(
   new URL('../src/styles/tokens.css', import.meta.url),
 );
-const css = readFileSync(tokensPath, 'utf8');
+const css = readFileSync(tokensPath, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
 /** @param {string} block */
 function parseVars(block) {
@@ -24,15 +24,23 @@ function parseVars(block) {
   return vars;
 }
 
-const rootMatch = css.match(/:root\s*\{([^}]*)\}/s);
-if (!rootMatch) throw new Error('No :root block found in tokens.css');
-const baseVars = parseVars(rootMatch[1]);
-
-/** @type {Record<string, Record<string, string>>} */
-const themes = { lime: {} };
-for (const match of css.matchAll(/\[data-theme='([^']+)'\]\s*\{([^}]*)\}/gs)) {
-  themes[match[1]] = parseVars(match[2]);
+/** @type {Map<string, Record<string, string>>} */
+const rules = new Map();
+for (const match of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+  const selectors = match[1]
+    .split(',')
+    .map((selector) => selector.trim().replace(/\s+/g, ' '))
+    .filter(Boolean);
+  const vars = parseVars(match[2]);
+  for (const selector of selectors) {
+    rules.set(selector, { ...(rules.get(selector) ?? {}), ...vars });
+  }
 }
+
+const rootVars = rules.get(':root');
+if (!rootVars) throw new Error('No :root block found in tokens.css');
+
+const get = (selector) => rules.get(selector) ?? {};
 
 /**
  * @param {string} hex
@@ -44,19 +52,19 @@ function toRgb(hex) {
     clean.length === 3
       ? clean
           .split('')
-          .map((c) => c + c)
+          .map((char) => char + char)
           .join('')
       : clean;
   if (!/^[0-9a-f]{6}$/i.test(full))
     throw new Error(`Unsupported colour value: ${hex}`);
-  return [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16));
+  return [0, 2, 4].map((index) => parseInt(full.slice(index, index + 2), 16));
 }
 
 /** @param {string} hex */
 function luminance(hex) {
   const [r, g, b] = toRgb(hex).map((channel) => {
-    const c = channel / 255;
-    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    const value = channel / 255;
+    return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
   });
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
@@ -66,8 +74,10 @@ function luminance(hex) {
  * @param {string} bg
  */
 function contrast(fg, bg) {
-  const [l1, l2] = [luminance(fg), luminance(bg)].sort((a, b) => b - a);
-  return (l1 + 0.05) / (l2 + 0.05);
+  const [lighter, darker] = [luminance(fg), luminance(bg)].sort(
+    (a, b) => b - a,
+  );
+  return (lighter + 0.05) / (darker + 0.05);
 }
 
 const pairs = [
@@ -77,23 +87,33 @@ const pairs = [
   { fg: 'fg-muted', bg: 'bg-elev', min: 4.5, label: 'muted text on elevated' },
   { fg: 'accent', bg: 'bg', min: 3, label: 'accent large text / UI' },
   { fg: 'accent', bg: 'bg-elev', min: 3, label: 'accent on elevated' },
+  { fg: 'bg', bg: 'accent', min: 4.5, label: 'text on accent' },
 ];
 
 let failures = 0;
-for (const [theme, overrides] of Object.entries(themes)) {
-  const vars = { ...baseVars, ...overrides };
-  console.log(`\nTheme: ${theme}`);
-  for (const pair of pairs) {
-    const fg = vars[pair.fg];
-    const bg = vars[pair.bg];
-    if (!fg || !bg)
-      throw new Error(`Missing token --${pair.fg} or --${pair.bg}`);
-    const ratio = contrast(fg, bg);
-    const pass = ratio >= pair.min;
-    if (!pass) failures += 1;
-    console.log(
-      `  ${pass ? 'PASS' : 'FAIL'}  ${pair.label.padEnd(28)} ${ratio.toFixed(2)}:1 (min ${pair.min})`,
-    );
+for (const mode of ['dark', 'light']) {
+  for (const theme of ['lime', 'ember', 'ice']) {
+    const vars = {
+      ...rootVars,
+      ...(mode === 'light' ? get("[data-mode='light']") : {}),
+      ...(theme !== 'lime' ? get(`[data-theme='${theme}']`) : {}),
+      ...(mode === 'light' && theme !== 'lime'
+        ? get(`[data-mode='light'][data-theme='${theme}']`)
+        : {}),
+    };
+    console.log(`\nMode: ${mode} · theme: ${theme}`);
+    for (const pair of pairs) {
+      const fg = vars[pair.fg];
+      const bg = vars[pair.bg];
+      if (!fg || !bg)
+        throw new Error(`Missing token --${pair.fg} or --${pair.bg}`);
+      const ratio = contrast(fg, bg);
+      const pass = ratio >= pair.min;
+      if (!pass) failures += 1;
+      console.log(
+        `  ${pass ? 'PASS' : 'FAIL'}  ${pair.label.padEnd(28)} ${ratio.toFixed(2)}:1 (min ${pair.min})`,
+      );
+    }
   }
 }
 
@@ -101,4 +121,4 @@ if (failures > 0) {
   console.error(`\n${failures} contrast pair(s) below AA.`);
   process.exit(1);
 }
-console.log('\nAll contrast pairs meet WCAG AA.');
+console.log('\nAll contrast pairs meet WCAG AA in dark and light mode.');

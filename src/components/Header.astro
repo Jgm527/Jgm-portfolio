@@ -23,17 +23,33 @@ const nav = sections.filter((section) => 'nav' in section);
     </ul>
   </nav>
 
-  <button
-    class="site-header__toggle mono"
-    type="button"
-    aria-expanded="false"
-    aria-controls="site-menu"
-    data-menu-toggle
-    data-label-menu={copy.ui.menu}
-    data-label-close={copy.ui.close}
-  >
-    {copy.ui.menu}
-  </button>
+  <div class="site-header__actions">
+    <button
+      class="site-header__theme mono"
+      type="button"
+      data-theme-toggle
+      data-label-light={copy.ui.theme.light}
+      data-label-dark={copy.ui.theme.dark}
+      data-aria-light={copy.ui.theme.toLight}
+      data-aria-dark={copy.ui.theme.toDark}
+      aria-label={copy.ui.theme.toLight}
+      aria-pressed="false"
+    >
+      {copy.ui.theme.light}
+    </button>
+
+    <button
+      class="site-header__toggle mono"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-menu"
+      data-menu-toggle
+      data-label-menu={copy.ui.menu}
+      data-label-close={copy.ui.close}
+    >
+      {copy.ui.menu}
+    </button>
+  </div>
 </header>
 
 <script>
@@ -105,6 +121,44 @@ const nav = sections.filter((section) => 'nav' in section);
       first.focus();
     }
   });
+
+  // Light / dark mode. Dark is the default; the choice is persisted.
+  const root = document.documentElement;
+  const themeToggle = document.querySelector<HTMLButtonElement>(
+    '[data-theme-toggle]',
+  );
+  const metaTheme = document.querySelector<HTMLMetaElement>(
+    'meta[name="theme-color"]',
+  );
+  const labelLight = themeToggle?.dataset.labelLight ?? 'Light';
+  const labelDark = themeToggle?.dataset.labelDark ?? 'Dark';
+  const ariaLight = themeToggle?.dataset.ariaLight ?? 'Switch to light theme';
+  const ariaDark = themeToggle?.dataset.ariaDark ?? 'Switch to dark theme';
+
+  const renderThemeToggle = (mode: string) => {
+    if (themeToggle) {
+      const isLight = mode === 'light';
+      themeToggle.textContent = isLight ? labelDark : labelLight;
+      themeToggle.setAttribute('aria-pressed', String(isLight));
+      themeToggle.setAttribute('aria-label', isLight ? ariaDark : ariaLight);
+    }
+    if (metaTheme) {
+      metaTheme.content = mode === 'light' ? '#f2efe9' : '#0d0d0d';
+    }
+  };
+
+  renderThemeToggle(root.dataset.mode ?? 'dark');
+
+  themeToggle?.addEventListener('click', () => {
+    const next = root.dataset.mode === 'light' ? 'dark' : 'light';
+    root.dataset.mode = next;
+    try {
+      localStorage.setItem('theme-mode', next);
+    } catch {
+      /* storage can be blocked */
+    }
+    renderThemeToggle(next);
+  });
 </script>
 
 <style>
@@ -115,6 +169,41 @@ const nav = sections.filter((section) => 'nav' in section);
     font-weight: 600;
     line-height: 0.9;
     letter-spacing: -0.01em;
+  }
+
+  .site-header__nav {
+    margin-left: auto;
+  }
+
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .site-header__theme {
+    display: none;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--fg-muted);
+    transition:
+      color 0.2s var(--ease-out),
+      border-color 0.2s var(--ease-out);
+  }
+
+  :global(html.js) .site-header__theme {
+    display: inline-flex;
+  }
+
+  .site-header__theme:hover,
+  .site-header__theme:focus-visible {
+    color: var(--fg);
+    border-color: var(--fg-muted);
   }
 
   .site-header__list {
@@ -147,6 +236,8 @@ const nav = sections.filter((section) => 'nav' in section);
       display: block;
       position: relative;
       z-index: 1;
+      min-height: 44px;
+      padding: 0.6rem 0;
     }
 
     :global(html.js) .site-header__nav {

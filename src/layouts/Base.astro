@@ -25,6 +25,7 @@ const { title, description } = Astro.props;
 <html
   lang="en"
   data-theme={site.theme}
+  data-mode="dark"
   data-preloader={site.flags.preloader ? 'true' : undefined}
 >
   <head>
@@ -32,6 +33,18 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0d0d0d" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('theme-mode');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.dataset.mode = saved;
+          }
+        } catch {
+          /* storage can be blocked */
+        }
+      })();
+    </script>
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>
