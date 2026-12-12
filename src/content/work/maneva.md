@@ -5,7 +5,7 @@ groups: [projects]
 types: [Project, Competition]
 year: 2026
 oneLiner: AI agents that run a hair salon. 1st place at InnovaTech FP 2026.
-hook: AI agents that run a hair salon.
+hook: Book a haircut by just asking
 role: Automation (n8n), QA and deployment
 team: 4 people   # TODO: add names and links
 timeline: November 2025 – May 2026 (final delivery 22 May 2026); still in development

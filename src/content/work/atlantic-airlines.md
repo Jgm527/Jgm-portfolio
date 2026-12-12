@@ -5,7 +5,7 @@ groups: [projects]
 types: [Project]
 year: 2026
 oneLiner: PostgreSQL to MongoDB, every modelling decision justified.
-hook: PostgreSQL to MongoDB, every modelling decision justified.
+hook: 33,860 documents, every choice defended
 role: Database and frontend
 team: Pair project with Enrique Caballero   # TODO: link to Enrique
 timeline: 18 – 31 May 2026, DAW coursework (2025–26)

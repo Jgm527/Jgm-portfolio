@@ -5,7 +5,7 @@ groups: [talks]
 types: [Talk]
 year: 2026
 oneLiner: The context runs out. The disk doesn’t.
-hook: The context runs out. The disk doesn’t.
+hook: Why your AI agent needs a hard drive
 role: Speaker
 timeline: 23–24 November 2026
 stack: []

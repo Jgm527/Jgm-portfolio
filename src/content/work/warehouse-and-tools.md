@@ -5,7 +5,7 @@ groups: [projects]
 types: [Project]
 year: 2025
 oneLiner: Two legacy intranets, a Laravel rewrite on the way.
-hook: Two legacy intranets. A Laravel rewrite on the way.
+hook: 'Two intranets, no excuses: what I’d fix'
 role: Design and development
 timeline: Built May – June 2025
 stack: [PHP, MySQL, PHPMailer, TCPDF, Chart.js]

@@ -5,7 +5,7 @@ groups: [talks]
 types: [Workshop]
 year: 2026
 oneLiner: Nobody touches a student’s keyboard.
-hook: Nobody touches a student’s keyboard.
+hook: Build an agent that answers from your own notes
 role: Lead facilitator, with one co-facilitator
 timeline: 10 December 2026
 stack: []

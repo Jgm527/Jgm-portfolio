@@ -5,7 +5,7 @@ groups: [projects]
 types: [Project]
 year: 2026
 oneLiner: A 1970s air-traffic terminal you run by typing commands.
-hook: Type the command. Keep the planes apart.
+hook: Can you handle 3.5× traffic?
 role: Solo (design, code and database)
 timeline: 9 May – 1 June 2026, DAW coursework (2025–26)
 stack: [Java Swing, MVC, PostgreSQL, Gson, .env]

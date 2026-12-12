@@ -5,7 +5,7 @@ groups: [projects]
 types: [Project, Competition]
 year: 2026
 oneLiner: Protein chains in 3D for biologists. 2nd place at Impacthon Santiago.
-hook: Protein chains in 3D, built for biologists.
+hook: Step inside a protein chain
 role: Team member   # TODO: confirm my specific role
 team: 6 people   # TODO: team names
 timeline: 10–12 April 2026, Impacthon Santiago (ETSE, USC)
