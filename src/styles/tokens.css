@@ -1,1 +1,43 @@
-/* filled in phase 1 */
+:root {
+  /* Colour */
+  --bg: #0d0d0d;
+  --bg-elev: #161616;
+  --fg: #f2efe9;
+  --fg-muted: #a09b93;
+  --line: rgb(255 255 255 / 0.14);
+  --accent: #c8ff3a;
+
+  /* Type */
+  --font-display: 'Anybody Variable', 'Archivo Variable', system-ui, sans-serif;
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --wdth-min: 50; /* Anybody axis range: 50–150 */
+  --wdth-base: 100;
+  --wdth-max: 150;
+
+  --step-display: clamp(3rem, 11vw, 11rem);
+  --step-h2: clamp(2rem, 6vw, 6rem);
+  --step-lead: clamp(1.25rem, 2.2vw, 2rem);
+  --step-body: clamp(1rem, 1.1vw, 1.125rem);
+  --step-mono: 0.8125rem;
+
+  /* Space */
+  --pad-x: clamp(1rem, 4vw, 3rem);
+  --section-gap: clamp(6rem, 14vw, 14rem);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layers */
+  --z-header: 100;
+  --z-preloader: 1000;
+}
+
+[data-theme='ember'] {
+  --accent: #ff5a2c;
+}
+
+[data-theme='ice'] {
+  --accent: #7fd6ff;
+}

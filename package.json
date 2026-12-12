@@ -14,7 +14,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check:todos": "node scripts/check-todos.mjs"
+    "check:todos": "node scripts/check-todos.mjs",
+    "check:contrast": "node scripts/check-contrast.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.8",
