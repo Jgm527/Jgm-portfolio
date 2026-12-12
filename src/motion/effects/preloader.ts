@@ -5,22 +5,30 @@ import type { Effect } from '../types';
 const timing = motionConfig.preloader;
 
 /**
- * Drives the first-visit preloader: a counter that follows loading progress,
- * capped between minMs and maxMs, then slides the overlay away and emits
- * "preloader:done".
+ * First-visit preloader: the outlined name fills from the bottom like liquid
+ * while the counter climbs, then the name flies into the header brand slot
+ * and the overlay leaves. Emits "preloader:done" when everything is out.
  */
 export const preloader: Effect = (el) => {
   const root = document.documentElement;
   if (!root.classList.contains('preload-active')) return;
 
   const counter = el.querySelector<HTMLElement>('[data-preloader-counter]');
+  const fill = el.querySelector<HTMLElement>('[data-preloader-fill]');
+  const name = el.querySelector<HTMLElement>('[data-preloader-name]');
+  const brand = document.querySelector<HTMLElement>('[data-header-brand]');
+
   const state = { value: 0 };
   const started = performance.now();
   let finished = false;
 
   const render = () => {
+    const value = Math.min(100, Math.max(0, state.value));
     if (counter) {
-      counter.textContent = String(Math.round(state.value)).padStart(3, '0');
+      counter.textContent = `${String(Math.round(value)).padStart(3, '0')}%`;
+    }
+    if (fill) {
+      fill.style.clipPath = `inset(${100 - value}% 0 0 0)`;
     }
   };
 
@@ -32,27 +40,65 @@ export const preloader: Effect = (el) => {
     }
   };
 
+  const exit = () => {
+    const timeline = gsap.timeline({
+      onComplete: () => {
+        root.classList.remove('preload-active');
+        el.setAttribute('aria-hidden', 'true');
+        document.dispatchEvent(new CustomEvent('preloader:done'));
+      },
+    });
+
+    if (counter) {
+      timeline.to(counter, { opacity: 0, duration: 0.2 }, 0);
+    }
+
+    const nameRect = name?.getBoundingClientRect();
+    const brandRect = brand?.getBoundingClientRect();
+
+    if (name && nameRect && brandRect && brandRect.height > 0) {
+      timeline.to(
+        name,
+        {
+          x: brandRect.left - nameRect.left,
+          y: brandRect.top - nameRect.top,
+          scale: brandRect.height / nameRect.height,
+          transformOrigin: '0 0',
+          duration: 0.6,
+          ease: 'power4.inOut',
+        },
+        0.1,
+      );
+      timeline.to(name, { opacity: 0, duration: 0.15 }, '>-0.05');
+      timeline.to(
+        el,
+        { yPercent: -100, duration: 0.5, ease: 'power4.inOut' },
+        '>-0.05',
+      );
+    } else {
+      if (name) {
+        timeline.to(name, { opacity: 0, duration: 0.3 }, 0.1);
+      }
+      timeline.to(
+        el,
+        { yPercent: -100, duration: 0.5, ease: 'power4.inOut' },
+        0.5,
+      );
+    }
+  };
+
   const finish = () => {
     if (finished) return;
     finished = true;
     markSeen();
+    loadProgress.kill();
+    cap.kill();
     gsap.to(state, {
       value: 100,
       duration: 0.4,
       ease: 'power2.out',
       onUpdate: render,
-      onComplete: () => {
-        gsap.to(el, {
-          yPercent: -100,
-          duration: 0.8,
-          ease: 'power4.inOut',
-          onComplete: () => {
-            root.classList.remove('preload-active');
-            el.setAttribute('aria-hidden', 'true');
-            document.dispatchEvent(new CustomEvent('preloader:done'));
-          },
-        });
-      },
+      onComplete: exit,
     });
   };
 

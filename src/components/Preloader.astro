@@ -3,10 +3,19 @@ import { site } from '../config/site';
 ---
 
 <div class="preloader" data-fx="preloader" aria-hidden="true">
-  <p class="preloader__name">{site.shortName}</p>
-  <p class="preloader__counter mono" data-preloader-counter>
-    000
-  </p>
+  <div class="preloader__inner">
+    <p class="preloader__name" data-preloader-name>
+      <span class="preloader__outline" aria-hidden="true">
+        {site.shortName}
+      </span>
+      <span class="preloader__fill" aria-hidden="true" data-preloader-fill>
+        {site.shortName}
+      </span>
+    </p>
+    <p class="preloader__counter mono" data-preloader-counter>
+      000%
+    </p>
+  </div>
 </div>
 
 <style>
@@ -15,26 +24,50 @@ import { site } from '../config/site';
     inset: 0;
     z-index: var(--z-preloader);
     display: none;
-    flex-direction: column;
-    justify-content: space-between;
+    place-items: center;
     padding: var(--pad-x);
     background: var(--bg);
   }
 
   :global(html.preload-active) .preloader {
-    display: flex;
+    display: grid;
+  }
+
+  .preloader__inner {
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
   }
 
   .preloader__name {
+    position: relative;
+    display: grid;
     font-family: var(--font-display);
-    font-size: clamp(2rem, 6vw, 5rem);
+    font-size: clamp(2.5rem, 11vw, 9rem);
     font-weight: 600;
-    line-height: 1;
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .preloader__outline,
+  .preloader__fill {
+    grid-area: 1 / 1;
+  }
+
+  .preloader__outline {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--fg);
+  }
+
+  .preloader__fill {
+    color: var(--accent);
+    clip-path: inset(100% 0 0 0);
+    will-change: clip-path;
   }
 
   .preloader__counter {
-    align-self: flex-end;
-    font-size: clamp(2rem, 8vw, 6rem);
-    color: var(--accent);
+    color: var(--fg-muted);
+    letter-spacing: 0.08em;
   }
 </style>
