@@ -6,13 +6,12 @@ types: [Project]
 year: 2025
 oneLiner: Two legacy intranets, a Laravel rewrite on the way.
 hook: Two legacy intranets. A Laravel rewrite on the way.
-role: Design and development   # TODO: confirm solo
+role: Design and development
 timeline: Built May – June 2025
 stack: [PHP, MySQL, PHPMailer, TCPDF, Chart.js]
 status: Legacy version working; Laravel rewrite planned
 links: []
-draft: true
-editorNote: Publish only once the human confirms whether this was built during the work placement (Section 12, item 1).
+draft: false
 ---
 
 ## What they are

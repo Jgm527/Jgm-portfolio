@@ -42,6 +42,8 @@ for (const file of walk(join(root, 'src'))) {
   const lines = readFileSync(file, 'utf8').split(/\r?\n/);
   lines.forEach((line, index) => {
     if (!line.includes('TODO')) return;
+    // Dev-only badges are UI, not missing content.
+    if (line.includes('todo-badge')) return;
     count += 1;
     const snippet = line.trim().slice(0, 140);
     console.log(`${relative(root, file)}:${index + 1}  ${snippet}`);

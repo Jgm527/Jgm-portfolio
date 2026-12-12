@@ -10,10 +10,10 @@ export const site = {
   cta: 'See what I do ↓',
   intro:
     'I’m Javier, a developer based in Vigo, Spain. I came into software through systems and IT support, and I like understanding how things work under the hood, whether it’s a database schema, an automation flow or a piece of hardware. Today I build products that combine web, AI and automation, and I also teach what I learn through talks and workshops.',
-  email: null as string | null, // TODO
+  email: 'javierguisandemoreira@gmail.com',
   links: { github: null as string | null, linkedin: null as string | null }, // TODO
   cv: null as string | null, // TODO: '/cv/Javier-Guisande-CV.pdf'
-  theme: 'lime', // 'lime' | 'ember' | 'ice'
+  theme: 'ice', // 'lime' | 'ember' | 'ice'
   flags: {
     preloader: true,
     smoothScroll: true,

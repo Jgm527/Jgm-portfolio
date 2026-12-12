@@ -66,8 +66,8 @@ Hosting is not chosen yet (Cloudflare Pages or Netlify are the candidates).
 
 Phases 0–8 of the build plan are done: setup, design tokens, content model,
 static sections, case studies, SEO, motion infrastructure, effects and QA.
-Pending: real contact details (email, GitHub, LinkedIn), CV, media, and the
-deploy decisions (domain and host).
+Pending: GitHub and LinkedIn URLs, CV, media for the entries, and the deploy
+decisions (domain and host).
 
 ## TODO policy
 
