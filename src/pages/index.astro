@@ -13,10 +13,8 @@ const componentMap = { Hero, Work, Where, Education, Contact };
 
 <Base title="Javier Guisande Moreira — Developer (web, AI, automation)">
   <Preloader />
-  {
-    sections.map((section) => {
-      const Section = componentMap[section.component];
-      return <Section />;
-    })
-  }
+  {sections.map((section) => {
+    const Section = componentMap[section.component];
+    return <Section />;
+  })}
 </Base>

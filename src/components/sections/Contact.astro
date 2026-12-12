@@ -14,50 +14,53 @@ const links = [
   id="contact"
   aria-labelledby="contact-title"
 >
-  <h2 class="contact__statement" id="contact-title" data-fx="split-reveal" data-fx-hide>
+  <h2
+    class="contact__statement"
+    id="contact-title"
+    data-fx="split-reveal"
+    data-fx-hide
+  >
     {copy.contact.statement}
   </h2>
   <p class="contact__subline">{copy.contact.subline}</p>
 
-  {
-    site.email ? (
-      <div class="contact__email-row">
-        <a class="contact__email" href={`mailto:${site.email}`}>
-          {site.email}
-        </a>
-        <button class="contact__copy mono" type="button" data-copy-email={site.email}>
-          {copy.contact.copyButton}
-        </button>
-        <p class="visually-hidden" aria-live="polite" data-copy-status></p>
-      </div>
-    ) : (
-      isDev && <span class="todo-badge mono">TODO: email address</span>
-    )
-  }
+  {site.email ? (
+    <div class="contact__email-row">
+      <a class="contact__email" href={`mailto:${site.email}`}>
+        {site.email}
+      </a>
+      <button
+        class="contact__copy mono"
+        type="button"
+        data-copy-email={site.email}
+      >
+        {copy.contact.copyButton}
+      </button>
+      <p class="visually-hidden" aria-live="polite" data-copy-status></p>
+    </div>
+  ) : (
+    isDev && <span class="todo-badge mono">TODO: email address</span>
+  )}
 
   <div class="contact__links">
-    {
-      links.map((link) => (
-        <a class="contact__link mono" href={link.href}>
-          {link.label} ↗
-        </a>
-      ))
-    }
+    {links.map((link) => (
+      <a class="contact__link mono" href={link.href}>
+        {link.label} ↗
+      </a>
+    ))}
     {isDev && !site.links.github && (
       <span class="todo-badge mono">TODO: GitHub URL</span>
     )}
     {isDev && !site.links.linkedin && (
       <span class="todo-badge mono">TODO: LinkedIn URL</span>
     )}
-    {
-      site.cv ? (
-        <a class="contact__link mono" href={site.cv}>
-          {copy.contact.cv}
-        </a>
-      ) : (
-        isDev && <span class="todo-badge mono">TODO: CV</span>
-      )
-    }
+    {site.cv ? (
+      <a class="contact__link mono" href={site.cv}>
+        {copy.contact.cv}
+      </a>
+    ) : (
+      isDev && <span class="todo-badge mono">TODO: CV</span>
+    )}
   </div>
 </section>
 

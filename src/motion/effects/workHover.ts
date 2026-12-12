@@ -34,7 +34,12 @@ export const workHover: Effect = (el, _opts, ctx) => {
     if (x !== undefined && y !== undefined) {
       gsap.set(preview, { x: x + 24, y: y + 24 });
     }
-    gsap.to(preview, { opacity: 1, scale: 1, duration: 0.3, ease: 'power3.out' });
+    gsap.to(preview, {
+      opacity: 1,
+      scale: 1,
+      duration: 0.3,
+      ease: 'power3.out',
+    });
     rows.forEach((other) => {
       const link = other.querySelector<HTMLElement>('.work-row__link');
       if (link) {

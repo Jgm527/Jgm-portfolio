@@ -14,13 +14,11 @@ const metaParts = [site.role, site.location, site.availability].filter(
     data-fx-hide
     data-fx-rest=".hero__subline, .hero__meta, .hero__cta"
   >
-    {
-      site.heroLines.map((line) => (
-        <span class="hero__line">
-          <span class="hero__line-inner">{line}</span>
-        </span>
-      ))
-    }
+    {site.heroLines.map((line) => (
+      <span class="hero__line">
+        <span class="hero__line-inner">{line}</span>
+      </span>
+    ))}
   </h1>
 
   <p class="hero__subline">{site.subline}</p>
@@ -29,15 +27,23 @@ const metaParts = [site.role, site.location, site.availability].filter(
     <p class="hero__meta mono">
       {metaParts.map((part, index) => (
         <>
-          {index > 0 && <span class="hero__meta-sep" aria-hidden="true">✱</span>}
+          {index > 0 && (
+            <span class="hero__meta-sep" aria-hidden="true">
+              ✱
+            </span>
+          )}
           <span>{part}</span>
         </>
       ))}
     </p>
-    <a class="hero__cta mono" href="#work">{site.cta}</a>
+    <a class="hero__cta mono" href="#work">
+      {site.cta}
+    </a>
   </div>
 
-  <p class="hero__intro prose-width" data-fx="fade-up">{site.intro}</p>
+  <p class="hero__intro prose-width" data-fx="fade-up">
+    {site.intro}
+  </p>
 </section>
 
 <style>

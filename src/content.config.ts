@@ -22,9 +22,7 @@ const work = defineCollection({
       facts: z
         .array(z.object({ label: z.string(), value: z.string() }))
         .default([]),
-      links: z
-        .array(z.object({ label: z.string(), url: z.url() }))
-        .default([]),
+      links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
       cover: image().optional(),
       coverAlt: z.string().optional(),
       video: z.string().optional(),

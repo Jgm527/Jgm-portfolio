@@ -22,7 +22,11 @@ const { title, description } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" data-theme={site.theme} data-preloader={site.flags.preloader ? 'true' : undefined}>
+<html
+  lang="en"
+  data-theme={site.theme}
+  data-preloader={site.flags.preloader ? 'true' : undefined}
+>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -35,7 +39,8 @@ const { title, description } = Astro.props;
       (() => {
         const root = document.documentElement;
         if (root.dataset.preloader !== 'true') return;
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+          return;
         try {
           if (!sessionStorage.getItem('preloader-seen')) {
             root.classList.add('preload-active');
@@ -53,17 +58,21 @@ const { title, description } = Astro.props;
     <script is:inline>
       (() => {
         const root = document.documentElement;
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+          return;
         root.classList.add('fx-ready');
         window.setTimeout(() => {
-          if (!root.classList.contains('fx-started')) root.classList.remove('fx-ready');
+          if (!root.classList.contains('fx-started'))
+            root.classList.remove('fx-ready');
         }, 3000);
       })();
     </script>
     <SEO title={title} description={description} />
   </head>
   <body>
-    <a class="skip-link" href="#main">{copy.ui.skipToContent}</a>
+    <a class="skip-link" href="#main">
+      {copy.ui.skipToContent}
+    </a>
     <Header />
     <main id="main">
       <slot />

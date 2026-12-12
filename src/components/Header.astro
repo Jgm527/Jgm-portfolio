@@ -7,19 +7,19 @@ const nav = sections.filter((section) => 'nav' in section);
 ---
 
 <header class="site-header" data-fx="header-auto-hide">
-  <a class="site-header__brand mono" href="/">{site.shortName}</a>
+  <a class="site-header__brand mono" href="/">
+    {site.shortName}
+  </a>
 
   <nav class="site-header__nav" id="site-menu" aria-label="Main" data-menu>
     <ul class="site-header__list" role="list">
-      {
-        nav.map((section) => (
-          <li>
-            <a class="site-header__link mono" href={`#${section.id}`}>
-              {section.nav}
-            </a>
-          </li>
-        ))
-      }
+      {nav.map((section) => (
+        <li>
+          <a class="site-header__link mono" href={`#${section.id}`}>
+            {section.nav}
+          </a>
+        </li>
+      ))}
     </ul>
   </nav>
 
@@ -37,7 +37,8 @@ const nav = sections.filter((section) => 'nav' in section);
 </header>
 
 <script>
-  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const toggle =
+    document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
   const menu = document.querySelector<HTMLElement>('[data-menu]');
   const links = menu ? [...menu.querySelectorAll<HTMLAnchorElement>('a')] : [];
   const labelMenu = toggle?.dataset.labelMenu ?? 'Menu';
@@ -49,7 +50,9 @@ const nav = sections.filter((section) => 'nav' in section);
     toggle.textContent = labelMenu;
     menu.classList.remove('is-open');
     document.documentElement.classList.remove('menu-open');
-    document.dispatchEvent(new CustomEvent('menu:toggle', { detail: { open: false } }));
+    document.dispatchEvent(
+      new CustomEvent('menu:toggle', { detail: { open: false } }),
+    );
     toggle.focus();
   };
 
@@ -64,7 +67,9 @@ const nav = sections.filter((section) => 'nav' in section);
     toggle.textContent = labelClose;
     menu.classList.add('is-open');
     document.documentElement.classList.add('menu-open');
-    document.dispatchEvent(new CustomEvent('menu:toggle', { detail: { open: true } }));
+    document.dispatchEvent(
+      new CustomEvent('menu:toggle', { detail: { open: true } }),
+    );
     links[0]?.focus();
   });
 

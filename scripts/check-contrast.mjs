@@ -9,7 +9,9 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const tokensPath = fileURLToPath(new URL('../src/styles/tokens.css', import.meta.url));
+const tokensPath = fileURLToPath(
+  new URL('../src/styles/tokens.css', import.meta.url),
+);
 const css = readFileSync(tokensPath, 'utf8');
 
 /** @param {string} block */
@@ -45,7 +47,8 @@ function toRgb(hex) {
           .map((c) => c + c)
           .join('')
       : clean;
-  if (!/^[0-9a-f]{6}$/i.test(full)) throw new Error(`Unsupported colour value: ${hex}`);
+  if (!/^[0-9a-f]{6}$/i.test(full))
+    throw new Error(`Unsupported colour value: ${hex}`);
   return [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16));
 }
 
@@ -83,7 +86,8 @@ for (const [theme, overrides] of Object.entries(themes)) {
   for (const pair of pairs) {
     const fg = vars[pair.fg];
     const bg = vars[pair.bg];
-    if (!fg || !bg) throw new Error(`Missing token --${pair.fg} or --${pair.bg}`);
+    if (!fg || !bg)
+      throw new Error(`Missing token --${pair.fg} or --${pair.bg}`);
     const ratio = contrast(fg, bg);
     const pass = ratio >= pair.min;
     if (!pass) failures += 1;

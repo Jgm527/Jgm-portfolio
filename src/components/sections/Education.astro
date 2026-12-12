@@ -15,38 +15,36 @@ const isDev = import.meta.env.DEV;
 
   <h3 class="education__label mono">({copy.education.formalLabel})</h3>
   <ul class="education__list" role="list">
-    {
-      education.formal.map((entry) => (
-        <li class="education__item" data-fx="fade-up">
-          <h4 class="education__title">{entry.title}</h4>
-          {(entry.place || entry.dates) && (
-            <p class="education__meta mono">
-              {entry.place}
-              {entry.place && entry.dates && <span aria-hidden="true"> ✱ </span>}
-              {entry.dates}
-            </p>
-          )}
-          {isDev && !entry.place && <span class="todo-badge mono">TODO: school</span>}
-          {isDev && !entry.dates && (
-            <span class="todo-badge mono">TODO: start year</span>
-          )}
-          <p class="education__note">{entry.note}</p>
-        </li>
-      ))
-    }
+    {education.formal.map((entry) => (
+      <li class="education__item" data-fx="fade-up">
+        <h4 class="education__title">{entry.title}</h4>
+        {(entry.place || entry.dates) && (
+          <p class="education__meta mono">
+            {entry.place}
+            {entry.place && entry.dates && <span aria-hidden="true"> ✱ </span>}
+            {entry.dates}
+          </p>
+        )}
+        {isDev && !entry.place && (
+          <span class="todo-badge mono">TODO: school</span>
+        )}
+        {isDev && !entry.dates && (
+          <span class="todo-badge mono">TODO: start year</span>
+        )}
+        <p class="education__note">{entry.note}</p>
+      </li>
+    ))}
   </ul>
 
   <h3 class="education__label mono">({copy.education.eventsLabel})</h3>
   <ul class="education__list" role="list">
-    {
-      education.events.map((entry) => (
-        <li class="education__item" data-fx="fade-up">
-          <h4 class="education__title">{entry.title}</h4>
-          <p class="education__meta mono">{entry.dates}</p>
-          <p class="education__note">{entry.note}</p>
-        </li>
-      ))
-    }
+    {education.events.map((entry) => (
+      <li class="education__item" data-fx="fade-up">
+        <h4 class="education__title">{entry.title}</h4>
+        <p class="education__meta mono">{entry.dates}</p>
+        <p class="education__note">{entry.note}</p>
+      </li>
+    ))}
   </ul>
 </section>
 

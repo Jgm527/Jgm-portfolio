@@ -10,18 +10,16 @@ const filters = [
 
 <div class="work-filters" data-work-filters data-fx="work-filter" hidden>
   <div class="work-filters__chips" role="group" aria-label="Filter work">
-    {
-      filters.map((filter) => (
-        <button
-          type="button"
-          class="work-filters__chip mono"
-          data-filter={filter.key}
-          aria-pressed={filter.pressed ? 'true' : 'false'}
-        >
-          {filter.label}
-        </button>
-      ))
-    }
+    {filters.map((filter) => (
+      <button
+        type="button"
+        class="work-filters__chip mono"
+        data-filter={filter.key}
+        aria-pressed={filter.pressed ? 'true' : 'false'}
+      >
+        {filter.label}
+      </button>
+    ))}
   </div>
   <p class="visually-hidden" aria-live="polite" data-work-filter-status></p>
 </div>

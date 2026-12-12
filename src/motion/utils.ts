@@ -3,11 +3,15 @@ export function prefersReducedMotion(): boolean {
 }
 
 export function isDesktopPointer(): boolean {
-  return window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)')
-    .matches;
+  return window.matchMedia(
+    '(min-width: 768px) and (hover: hover) and (pointer: fine)',
+  ).matches;
 }
 
-export function readNumber(value: string | undefined, fallback: number): number {
+export function readNumber(
+  value: string | undefined,
+  fallback: number,
+): number {
   const parsed = Number.parseFloat(value ?? '');
   return Number.isFinite(parsed) ? parsed : fallback;
 }

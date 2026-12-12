@@ -34,7 +34,9 @@ export const toolbox = [
   },
   {
     group: 'Desktop',
-    items: [{ name: 'Java Swing with MVC, and Gson', usedIn: 'Terminal ATC-79' }],
+    items: [
+      { name: 'Java Swing with MVC, and Gson', usedIn: 'Terminal ATC-79' },
+    ],
   },
   {
     group: 'Systems and IT',

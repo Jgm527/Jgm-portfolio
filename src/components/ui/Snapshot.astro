@@ -20,14 +20,12 @@ const rows = [
 ---
 
 <dl class="snapshot">
-  {
-    rows.map((row) => (
-      <div class="snapshot__row">
-        <dt class="snapshot__label mono">{row.label}</dt>
-        <dd class="snapshot__value">{row.value}</dd>
-      </div>
-    ))
-  }
+  {rows.map((row) => (
+    <div class="snapshot__row">
+      <dt class="snapshot__label mono">{row.label}</dt>
+      <dd class="snapshot__value">{row.value}</dd>
+    </div>
+  ))}
 </dl>
 
 <style>

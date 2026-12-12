@@ -5,54 +5,58 @@ import { copy } from '../../data/copy';
 import SectionHeading from '../ui/SectionHeading.astro';
 ---
 
-<section class="where section container" id="where" aria-labelledby="where-title">
+<section
+  class="where section container"
+  id="where"
+  aria-labelledby="where-title"
+>
   <SectionHeading id="where-title" statement={copy.where.statement} />
-  <p class="where__intro prose-width" data-fx="fade-up">{copy.where.intro}</p>
+  <p class="where__intro prose-width" data-fx="fade-up">
+    {copy.where.intro}
+  </p>
 
   <h3 class="where__label mono">({copy.where.experienceLabel})</h3>
 
-  {
-    experience.map((job) => (
-      <article class="job" data-fx="fade-up">
-        <header class="job__header">
-          <h4 class="job__role">{job.role}</h4>
-          <p class="job__org">{job.org}</p>
-          <p class="job__meta mono">
-            {job.dates} <span aria-hidden="true">✱</span> {job.location}
-          </p>
-        </header>
-        <p class="job__summary prose-width">{job.summary}</p>
-        <ul class="job__bullets" role="list">
-          {job.bullets.map((bullet) => (
-            <li>{bullet}</li>
-          ))}
-        </ul>
-        {job.reflection ? (
-          <p class="job__reflection prose-width">{job.reflection}</p>
-        ) : (
-          import.meta.env.DEV && <span class="todo-badge mono">TODO: reflection</span>
-        )}
-      </article>
-    ))
-  }
+  {experience.map((job) => (
+    <article class="job" data-fx="fade-up">
+      <header class="job__header">
+        <h4 class="job__role">{job.role}</h4>
+        <p class="job__org">{job.org}</p>
+        <p class="job__meta mono">
+          {job.dates} <span aria-hidden="true">✱</span> {job.location}
+        </p>
+      </header>
+      <p class="job__summary prose-width">{job.summary}</p>
+      <ul class="job__bullets" role="list">
+        {job.bullets.map((bullet) => (
+          <li>{bullet}</li>
+        ))}
+      </ul>
+      {job.reflection ? (
+        <p class="job__reflection prose-width">{job.reflection}</p>
+      ) : (
+        import.meta.env.DEV && (
+          <span class="todo-badge mono">TODO: reflection</span>
+        )
+      )}
+    </article>
+  ))}
 
   <h3 class="where__label mono">({copy.where.toolboxLabel})</h3>
   <div class="toolbox">
-    {
-      toolbox.map((group) => (
-        <section class="toolbox__group" data-fx="fade-up">
-          <h4 class="toolbox__title mono">({group.group})</h4>
-          <ul class="toolbox__list" role="list">
-            {group.items.map((item) => (
-              <li class="toolbox__item">
-                <span class="toolbox__name">{item.name}</span>{' '}
-                <span class="toolbox__used mono">used in {item.usedIn}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))
-    }
+    {toolbox.map((group) => (
+      <section class="toolbox__group" data-fx="fade-up">
+        <h4 class="toolbox__title mono">({group.group})</h4>
+        <ul class="toolbox__list" role="list">
+          {group.items.map((item) => (
+            <li class="toolbox__item">
+              <span class="toolbox__name">{item.name}</span>{' '}
+              <span class="toolbox__used mono">used in {item.usedIn}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
   </div>
 </section>
 

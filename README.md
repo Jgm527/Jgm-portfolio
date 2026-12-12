@@ -10,15 +10,15 @@ case-study page per work entry.
 
 ## Commands
 
-| Command                | What it does                                  |
-| ---------------------- | --------------------------------------------- |
-| `npm run dev`          | Start the dev server on http://localhost:4321  |
-| `npm run build`        | Build the static site into `dist/`             |
-| `npm run preview`      | Preview the production build                  |
-| `npm run check`        | Type-check the project with `astro check`      |
-| `npm run lint`         | Run ESLint                                    |
-| `npm run format`       | Format with Prettier                          |
-| `npm run check:todos`  | List every open TODO placeholder              |
+| Command               | What it does                                  |
+| --------------------- | --------------------------------------------- |
+| `npm run dev`         | Start the dev server on http://localhost:4321 |
+| `npm run build`       | Build the static site into `dist/`            |
+| `npm run preview`     | Preview the production build                  |
+| `npm run check`       | Type-check the project with `astro check`     |
+| `npm run lint`        | Run ESLint                                    |
+| `npm run format`      | Format with Prettier                          |
+| `npm run check:todos` | List every open TODO placeholder              |
 
 ## How to change things
 
@@ -48,6 +48,26 @@ src/pages/                home, case studies, 404
 src/motion/               GSAP effects, registry and Lenis setup
 src/styles/               tokens, base, layout and utilities
 ```
+
+## Deploy
+
+The site is fully static: run `npm run build` and publish `dist/`.
+
+The production domain is still to be decided. When you have it, build with
+`SITE_URL` set so the sitemap and canonical URLs switch on:
+
+```
+SITE_URL=https://your-domain.example npm run build
+```
+
+Hosting is not chosen yet (Cloudflare Pages or Netlify are the candidates).
+
+## Status
+
+Phases 0–8 of the build plan are done: setup, design tokens, content model,
+static sections, case studies, SEO, motion infrastructure, effects and QA.
+Pending: real contact details (email, GitHub, LinkedIn), CV, media, and the
+deploy decisions (domain and host).
 
 ## TODO policy
 

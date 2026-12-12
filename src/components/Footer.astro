@@ -4,9 +4,9 @@ import { copy } from '../data/copy';
 
 <footer class="site-footer container">
   <p class="mono">{copy.footer}</p>
-  {
-    copy.footerStackNote && <p class="site-footer__note mono">{copy.footerStackNote}</p>
-  }
+  {copy.footerStackNote && (
+    <p class="site-footer__note mono">{copy.footerStackNote}</p>
+  )}
 </footer>
 
 <style>

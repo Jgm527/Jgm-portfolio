@@ -31,8 +31,7 @@ export function initMotion(): void {
     },
     (context) => {
       const conditions = context.conditions as
-        | { motion?: boolean; desktop?: boolean }
-        | undefined;
+        { motion?: boolean; desktop?: boolean } | undefined;
 
       if (!conditions?.motion) return;
 

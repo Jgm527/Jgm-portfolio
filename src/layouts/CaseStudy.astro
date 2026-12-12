@@ -16,16 +16,23 @@ const { entry, next } = Astro.props;
 const { data } = entry;
 ---
 
-<Base title={`${data.title} — Javier Guisande Moreira`} description={data.oneLiner}>
+<Base
+  title={`${data.title} — Javier Guisande Moreira`}
+  description={data.oneLiner}
+>
   <article class="case-study container">
-    <a class="case-study__back mono" href="/#work">← {copy.ui.back}</a>
+    <a class="case-study__back mono" href="/#work">
+      ← {copy.ui.back}
+    </a>
 
     <p class="case-study__meta mono">
       {data.types.join(', ')} <span aria-hidden="true">✱</span>
       {data.year}
     </p>
 
-    <h1 class="case-study__title" data-fx="split-reveal" data-fx-hide>{data.title}</h1>
+    <h1 class="case-study__title" data-fx="split-reveal" data-fx-hide>
+      {data.title}
+    </h1>
     <p class="case-study__hook">{data.hook}</p>
 
     <Snapshot entry={entry} />
@@ -35,19 +42,17 @@ const { data } = entry;
       <slot />
     </Prose>
 
-    {
-      data.links.length > 0 && (
-        <ul class="case-study__links" role="list">
-          {data.links.map((link) => (
-            <li>
-              <a class="mono" href={link.url}>
-                {link.label} ↗
-              </a>
-            </li>
-          ))}
-        </ul>
-      )
-    }
+    {data.links.length > 0 && (
+      <ul class="case-study__links" role="list">
+        {data.links.map((link) => (
+          <li>
+            <a class="mono" href={link.url}>
+              {link.label} ↗
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
 
     <NextProject entry={next} />
   </article>

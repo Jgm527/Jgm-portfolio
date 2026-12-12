@@ -24,15 +24,15 @@ const preview = data.cover ? data.cover.src : '';
     <span class="work-row__year mono">{data.year}</span>
     <span class="work-row__title">{data.title}</span>
     <span class="work-row__one-liner">{data.oneLiner}</span>
-    <span class="work-row__arrow" aria-hidden="true">→</span>
+    <span class="work-row__arrow" aria-hidden="true">
+      →
+    </span>
   </a>
-  {
-    isDev && data.draft && (
-      <p class="work-row__draft mono">
-        DRAFT <span aria-hidden="true">✱</span> {data.editorNote}
-      </p>
-    )
-  }
+  {isDev && data.draft && (
+    <p class="work-row__draft mono">
+      DRAFT <span aria-hidden="true">✱</span> {data.editorNote}
+    </p>
+  )}
 </li>
 
 <style>

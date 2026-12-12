@@ -13,7 +13,9 @@ const entries = (await getCollection('work'))
 
 <section class="work section container" id="work" aria-labelledby="work-title">
   <SectionHeading id="work-title" statement={copy.work.statement} />
-  <p class="work__intro prose-width" data-fx="fade-up">{copy.work.intro}</p>
+  <p class="work__intro prose-width" data-fx="fade-up">
+    {copy.work.intro}
+  </p>
 
   <WorkFilters />
 
@@ -24,11 +26,9 @@ const entries = (await getCollection('work'))
     data-fx-children="[data-work-row]"
     data-fx-stagger="0.06"
   >
-    {
-      entries.map((entry, index) => (
-        <WorkRow entry={entry} index={index + 1} />
-      ))
-    }
+    {entries.map((entry, index) => (
+      <WorkRow entry={entry} index={index + 1} />
+    ))}
   </ul>
 
   <WorkPreview />

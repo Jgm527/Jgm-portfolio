@@ -3,11 +3,13 @@ import Base from '../layouts/Base.astro';
 import { copy } from '../data/copy';
 ---
 
-<Base title="404 — Javier Guisande Moreira">
+<Base title="404 — Javier Guisande Moreira" description={copy.notFound}>
   <section class="section container not-found">
     <p class="mono not-found__code">(404)</p>
     <h1 class="not-found__title">{copy.notFound}</h1>
-    <a class="mono not-found__link" href="/#work">← {copy.ui.allWork}</a>
+    <a class="mono not-found__link" href="/#work">
+      ← {copy.ui.allWork}
+    </a>
   </section>
 </Base>
 

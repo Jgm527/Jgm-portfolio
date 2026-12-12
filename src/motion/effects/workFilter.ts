@@ -21,7 +21,10 @@ export const workFilter: Effect = (el) => {
       row.hidden = key !== 'all' && !groups.includes(key);
     });
     buttons.forEach((button) => {
-      button.setAttribute('aria-pressed', String(button.dataset.filter === key));
+      button.setAttribute(
+        'aria-pressed',
+        String(button.dataset.filter === key),
+      );
     });
     Flip.from(state, {
       duration: 0.6,
