@@ -2,9 +2,11 @@ export const toolbox = [
   {
     group: 'AI and automation',
     items: [
-      { name: 'n8n', usedIn: 'Maneva, Atlantic Airlines' },
+      { name: 'Hermes harness', usedIn: 'Daily workflow' },
+      { name: 'Custom automation pipelines', usedIn: 'Personal projects' },
       { name: 'DeepSeek and GPT-4o', usedIn: 'Maneva' },
       { name: 'Whisper and text-to-speech', usedIn: 'Maneva' },
+      { name: 'n8n', usedIn: 'Maneva, Atlantic Airlines' },
       { name: 'AI agents with external memory', usedIn: 'Talk and workshop' },
     ],
   },
@@ -26,6 +28,7 @@ export const toolbox = [
       { name: 'MongoDB Atlas', usedIn: 'Atlantic Airlines' },
       { name: 'MySQL', usedIn: 'Warehouse & Tools' },
       { name: 'Supabase', usedIn: 'Maneva' },
+      { name: 'Java and OOP', usedIn: 'Terminal ATC-79' },
       {
         name: 'Python',
         usedIn: 'Atlantic Airlines (data generation and migration)',
@@ -35,7 +38,8 @@ export const toolbox = [
   {
     group: 'Desktop',
     items: [
-      { name: 'Java Swing with MVC, and Gson', usedIn: 'Terminal ATC-79' },
+      { name: 'Java Swing (MVC)', usedIn: 'Terminal ATC-79' },
+      { name: 'Gson (JSON persistence)', usedIn: 'Terminal ATC-79' },
     ],
   },
   {

@@ -11,7 +11,7 @@ export const copy = {
     intro:
       'Systems and IT support first, software next. Here is where I’ve worked and the tools I’ve used.',
     experienceLabel: 'Experience',
-    toolboxLabel: 'Toolbox',
+    toolboxLabel: 'Tools',
   },
   education: {
     statement: 'Learning in and out of the classroom.',

@@ -15,7 +15,7 @@ import SectionHeading from '../ui/SectionHeading.astro';
     {copy.where.intro}
   </p>
 
-  <h3 class="where__label mono">({copy.where.experienceLabel})</h3>
+  <h3 class="where__label mono">{copy.where.experienceLabel}</h3>
 
   {experience.map((job) => (
     <article class="job" data-fx="fade-up">
@@ -42,11 +42,11 @@ import SectionHeading from '../ui/SectionHeading.astro';
     </article>
   ))}
 
-  <h3 class="where__label mono">({copy.where.toolboxLabel})</h3>
+  <h3 class="where__label mono">{copy.where.toolboxLabel}</h3>
   <div class="toolbox">
     {toolbox.map((group) => (
       <section class="toolbox__group" data-fx="fade-up">
-        <h4 class="toolbox__title mono">({group.group})</h4>
+        <h4 class="toolbox__title mono">{group.group}</h4>
         <ul class="toolbox__list" role="list">
           {group.items.map((item) => (
             <li class="toolbox__item">
@@ -121,14 +121,21 @@ import SectionHeading from '../ui/SectionHeading.astro';
   }
 
   .toolbox {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    gap: 2rem 3rem;
+    column-width: 15rem;
+    column-count: 2;
+    column-gap: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .toolbox__group {
+    break-inside: avoid;
+    margin-block-end: 2.5rem;
   }
 
   .toolbox__title {
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.9rem;
     color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
   }
 
   .toolbox__list {
@@ -141,8 +148,9 @@ import SectionHeading from '../ui/SectionHeading.astro';
 
   .toolbox__item {
     border-top: 1px solid var(--line);
-    padding-top: 0.6rem;
+    padding-top: 0.65rem;
     line-height: 1.4;
+    overflow-wrap: anywhere;
   }
 
   .toolbox__name {
@@ -151,7 +159,9 @@ import SectionHeading from '../ui/SectionHeading.astro';
 
   .toolbox__used {
     display: block;
+    margin-top: 0.15rem;
     color: var(--fg-muted);
     font-size: 0.75rem;
+    text-wrap: pretty;
   }
 </style>
