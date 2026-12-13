@@ -25,7 +25,7 @@ export const education: { formal: FormalEducation[]; events: EventAttended[] } =
         title: 'Intermediate VET in Microcomputer Systems and Networks',
         place: 'IES de Teis, Vigo',
         dates: 'September 2023 – June 2025',
-        note: 'EQF level 4. Work placement at NortConsulting Soluciones.',
+        note: 'EQF level 4. Hands-on with computer systems, networking, operating systems and hardware, plus a work placement at NortConsulting Soluciones.',
       },
       {
         title: 'Intermediate VET in Vehicle Electromechanics',
