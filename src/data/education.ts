@@ -2,15 +2,21 @@ export const education = {
   formal: [
     {
       title: 'Higher VET in Web Application Development (DAW)',
-      place: null, // TODO: school
-      dates: null, // TODO: start year – present
-      note: 'Coursework includes Terminal ATC-79 and Atlantic Airlines.',
+      place: 'IES de Teis, Vigo',
+      dates: 'September 2025 – June 2027', // TODO: confirm current dates
+      note: 'Coursework includes Terminal ATC-79 and Atlantic Airlines. The degree turns a foundation in systems and networking into full-stack web products.',
     },
     {
       title: 'Intermediate VET in Microcomputer Systems and Networks',
       place: 'IES de Teis, Vigo',
       dates: 'September 2023 – June 2025',
       note: 'EQF level 4. Work placement at NortConsulting Soluciones.',
+    },
+    {
+      title: 'Intermediate VET in Vehicle Electromechanics',
+      place: 'CIFP Valentín Paz Andrade',
+      dates: 'September 2022 – June 2023',
+      note: 'Started in vehicle electromechanics before moving to software; the hands-on engineering mindset carried over.',
     },
   ],
   events: [
@@ -26,5 +32,4 @@ export const education = {
     },
   ],
 };
-// Left out of the site on purpose (kept in the CV): the incomplete Intermediate VET
-// in Vehicle Electromechanics and lower secondary education.
+// Left out of the site on purpose (kept in the CV): lower secondary education.
