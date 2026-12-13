@@ -1,4 +1,5 @@
 ---
+import Logo from './ui/Logo.astro';
 import { site } from '../config/site';
 import { sections } from '../config/sections';
 import { copy } from '../data/copy';
@@ -9,8 +10,13 @@ const navHref = (id: string) => (isHome ? `#${id}` : `/#${id}`);
 ---
 
 <header class="site-header" data-fx="header-auto-hide">
-  <a class="site-header__brand" href="/" data-header-brand>
-    {site.shortName}
+  <a
+    class="site-header__brand"
+    href="/"
+    data-header-brand
+    aria-label={site.name}
+  >
+    <Logo class="site-header__logo" />
   </a>
 
   <nav class="site-header__nav" id="site-menu" aria-label="Main" data-menu>
@@ -201,11 +207,12 @@ const navHref = (id: string) => (isHome ? `#${id}` : `/#${id}`);
 <style>
   .site-header__brand {
     color: var(--fg);
-    font-family: var(--font-display);
-    font-size: 0.9rem;
-    font-weight: 600;
-    line-height: 0.9;
-    letter-spacing: -0.01em;
+  }
+
+  :global(.site-header__logo) {
+    display: block;
+    height: 1.15rem;
+    width: auto;
   }
 
   .site-header__nav {

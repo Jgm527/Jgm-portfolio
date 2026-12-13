@@ -1,5 +1,5 @@
 ---
-import { site } from '../config/site';
+import Logo from './ui/Logo.astro';
 ---
 
 <div class="preloader" data-fx="preloader" aria-hidden="true">
@@ -7,10 +7,10 @@ import { site } from '../config/site';
   <div class="preloader__inner">
     <p class="preloader__name" data-preloader-name>
       <span class="preloader__outline" aria-hidden="true">
-        {site.shortName}
+        <Logo class="preloader__logo" />
       </span>
       <span class="preloader__fill" aria-hidden="true" data-preloader-fill>
-        {site.shortName}
+        <Logo class="preloader__logo" />
       </span>
     </p>
     <p class="preloader__counter mono" data-preloader-counter>
@@ -49,12 +49,7 @@ import { site } from '../config/site';
   .preloader__name {
     position: relative;
     display: grid;
-    font-family: var(--font-display);
-    font-size: clamp(1.9rem, 10vw, 9rem);
-    font-weight: 600;
-    line-height: 0.9;
-    letter-spacing: -0.01em;
-    white-space: nowrap;
+    width: clamp(13rem, 42vw, 24rem);
   }
 
   .preloader__outline,
@@ -63,14 +58,25 @@ import { site } from '../config/site';
   }
 
   .preloader__outline {
-    color: transparent;
-    -webkit-text-stroke: 1px var(--fg);
+    color: var(--fg);
+  }
+
+  .preloader__outline :global(svg) {
+    fill: none;
+    stroke: var(--fg);
+    stroke-width: 4;
   }
 
   .preloader__fill {
     color: var(--accent);
     clip-path: inset(100% 0 0 0);
     will-change: clip-path;
+  }
+
+  :global(.preloader__logo) {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   .preloader__counter {

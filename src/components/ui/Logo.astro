@@ -1,0 +1,22 @@
+---
+import logo from '../../assets/logo-paths.json';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg
+  class={className}
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="58 68 632 334"
+  fill="currentColor"
+  aria-hidden="true"
+  focusable="false"
+>
+  {logo.paths.map((d) => (
+    <path d={d} />
+  ))}
+</svg>
