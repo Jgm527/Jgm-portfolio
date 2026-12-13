@@ -1,5 +1,6 @@
 ---
 import { site } from '../../config/site';
+import { copy } from '../../data/copy';
 
 const metaParts = [site.role, site.location, site.availability].filter(
   (part): part is string => Boolean(part),
@@ -12,7 +13,7 @@ const metaParts = [site.role, site.location, site.availability].filter(
     id="hero-title"
     data-fx="hero-reveal stretch"
     data-fx-hide
-    data-fx-rest=".hero__subline, .hero__meta, .hero__cta"
+    data-fx-rest=".hero__subline, .hero__meta, .hero__actions"
   >
     {site.heroLines.map((line) => (
       <span class="hero__line">
@@ -36,9 +37,25 @@ const metaParts = [site.role, site.location, site.availability].filter(
         </>
       ))}
     </p>
-    <a class="hero__cta mono" href="#work">
-      {site.cta}
-    </a>
+    <div class="hero__actions">
+      <a class="hero__cta mono" href="#work">
+        {site.cta}
+      </a>
+      {site.cv ? (
+        <a class="hero__cv mono" href={site.cv} download>
+          {copy.ui.cv}
+        </a>
+      ) : (
+        <button
+          class="hero__cv mono"
+          type="button"
+          disabled
+          aria-disabled="true"
+        >
+          {copy.ui.cv}
+        </button>
+      )}
+    </div>
   </div>
 
   <p class="hero__intro prose-width" data-fx="fade-up">
@@ -105,8 +122,39 @@ const metaParts = [site.role, site.location, site.availability].filter(
     color: var(--accent);
   }
 
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+  }
+
   .hero__cta {
     color: var(--accent);
+  }
+
+  .hero__cv {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--fg-muted);
+    transition:
+      color 0.2s var(--ease-out),
+      border-color 0.2s var(--ease-out);
+  }
+
+  .hero__cv:hover:not(:disabled),
+  .hero__cv:focus-visible {
+    color: var(--fg);
+    border-color: var(--fg-muted);
+  }
+
+  .hero__cv:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
   }
 
   .hero__intro {

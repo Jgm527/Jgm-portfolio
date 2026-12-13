@@ -31,6 +31,7 @@ export const copy = {
     skipToContent: 'Skip to content',
     menu: 'Menu',
     close: 'Close',
+    cv: 'Download CV',
     theme: {
       toLight: 'Switch to light theme',
       toDark: 'Switch to dark theme',

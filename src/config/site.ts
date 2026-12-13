@@ -9,7 +9,7 @@ export const site = {
   availability: null as string | null, // TODO: 'Available for: internships / junior roles / freelance'
   cta: 'See what I do ↓',
   intro:
-    'I build systems that simulate reality and make them visible: air traffic control simulators with real flight physics, AI platforms for physical businesses and autonomous agents that automate workflows. I care about architecture, not just code, and I like understanding the full system, from database to renderer. I’m finishing my DAW degree while working on Maneva, and my next target is aero/defense: I’m learning C with MISRA-C and DO-178C in mind, aiming at flight computers, simulation or mission-critical software.',
+    'I’m Javier, a developer based in Vigo, Spain. I came into software through systems and IT support, and I like understanding how things work under the hood, whether it’s a database schema, an automation flow or a piece of hardware. Today I build products that combine web, AI and automation, and I also teach what I learn through talks and workshops.',
   email: 'javierguisandemoreira@gmail.com',
   links: { github: null as string | null, linkedin: null as string | null }, // TODO
   cv: null as string | null, // TODO: '/cv/Javier-Guisande-CV.pdf'
