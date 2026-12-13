@@ -19,6 +19,7 @@ case-study page per work entry.
 | `npm run lint`        | Run ESLint                                    |
 | `npm run format`      | Format with Prettier                          |
 | `npm run check:todos` | List every open TODO placeholder              |
+| `npm run spotify:auth` | One-time Spotify authorization (About page)   |
 
 ## How to change things
 
@@ -51,23 +52,34 @@ src/styles/               tokens, base, layout and utilities
 
 ## Deploy
 
-The site is fully static: run `npm run build` and publish `dist/`.
+The site is static except for `/api/spotify`, a serverless function used by
+the About page, so it deploys to **Vercel** (the `@astrojs/vercel` adapter is
+already configured):
 
-The production domain is still to be decided. When you have it, build with
-`SITE_URL` set so the sitemap and canonical URLs switch on:
+1. Import the repository in Vercel.
+2. Add the environment variables: `SITE_URL` (production domain, switches the
+   sitemap and canonical URLs on) and the three Spotify ones (see below).
+3. Deploy. Everything else is served as static files.
 
-```
-SITE_URL=https://your-domain.example npm run build
-```
+## Spotify (About page)
 
-Hosting is not chosen yet (Cloudflare Pages or Netlify are the candidates).
+The listening section reads from `/api/spotify`, which needs credentials:
+
+1. Create an app at https://developer.spotify.com/dashboard and add
+   `http://127.0.0.1:8888/callback` as a redirect URI.
+2. Copy `.env.example` to `.env` and fill in `SPOTIFY_CLIENT_ID` and
+   `SPOTIFY_CLIENT_SECRET`.
+3. Run `npm run spotify:auth` and paste the printed refresh token into `.env`
+   as `SPOTIFY_REFRESH_TOKEN`.
+4. Add the same three variables to the Vercel project settings.
+
+Locally, without credentials, the section shows mock data with a `MOCK` badge.
 
 ## Status
 
 Phases 0–8 of the build plan are done: setup, design tokens, content model,
 static sections, case studies, SEO, motion infrastructure, effects and QA.
-Pending: GitHub and LinkedIn URLs, CV, media for the entries, and the deploy
-decisions (domain and host).
+Pending: CV, media for the entries, and the deploy decisions (domain).
 
 ## TODO policy
 

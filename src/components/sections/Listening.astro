@@ -1,0 +1,846 @@
+---
+import { copy } from '../../data/copy';
+
+const tabs = [
+  { key: 'tracks', label: copy.listening.tabs.tracks },
+  { key: 'artists', label: copy.listening.tabs.artists },
+  { key: 'genres', label: copy.listening.tabs.genres },
+] as const;
+
+const ranges = [
+  { key: 'short', label: copy.listening.ranges.short },
+  { key: 'medium', label: copy.listening.ranges.medium },
+  { key: 'long', label: copy.listening.ranges.long },
+] as const;
+---
+
+<section
+  class="listening"
+  id="listening"
+  aria-labelledby="listening-title"
+  data-listening
+  data-error={copy.listening.error}
+  data-empty={copy.listening.empty}
+  data-loading={copy.listening.loading}
+>
+  <div class="listening__head">
+    <h2 class="listening__title" id="listening-title">
+      {copy.listening.statement}
+    </h2>
+    <span class="todo-badge mono" data-mock hidden>{copy.listening.mock}</span>
+  </div>
+
+  <div class="listening__now" data-now data-state="loading">
+    <p class="listening__label mono">
+      <span class="listening__pulse" aria-hidden="true"></span>
+      {copy.listening.nowLabel}
+    </p>
+    <a class="now" data-now-link hidden>
+      <span class="now__art" data-now-art aria-hidden="true"></span>
+      <span class="now__text">
+        <span class="now__track" data-now-track></span>
+        <span class="now__artist mono" data-now-artist></span>
+      </span>
+      <span class="now__bars" data-now-bars aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </span>
+    </a>
+    <p class="listening__fallback" data-now-fallback>
+      {copy.listening.nothingPlaying}
+    </p>
+  </div>
+
+  <div class="listening__recent">
+    <p class="listening__label mono">{copy.listening.recentLabel}</p>
+    <ol class="recent" data-recent></ol>
+    <p class="listening__fallback" data-recent-fallback hidden>
+      {copy.listening.empty}
+    </p>
+  </div>
+
+  <div class="listening__top">
+    <p class="listening__label mono">{copy.listening.topLabel}</p>
+    <div class="listening__chips" role="group" aria-label={copy.listening.tabsLabel}>
+      {tabs.map((tab) => (
+        <button
+          type="button"
+          class="listening__chip mono"
+          data-tab={tab.key}
+          aria-pressed={tab.key === 'tracks' ? 'true' : 'false'}
+        >
+          {tab.label}
+        </button>
+      ))}
+    </div>
+    <div
+      class="listening__chips listening__chips--range"
+      role="group"
+      aria-label={copy.listening.rangeLabel}
+    >
+      {ranges.map((range) => (
+        <button
+          type="button"
+          class="listening__chip mono"
+          data-range={range.key}
+          aria-pressed={range.key === 'short' ? 'true' : 'false'}
+        >
+          {range.label}
+        </button>
+      ))}
+    </div>
+
+    <div class="listening__panel" data-panel aria-live="polite" aria-busy="true">
+      <p class="listening__fallback" data-panel-status>
+        {copy.listening.loading}…
+      </p>
+      <ol class="top-list" data-top-list hidden></ol>
+      <div class="genres" data-genres hidden></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import type {
+    GenreCount,
+    NowResponse,
+    RecentTrack,
+    SpotifyArtist,
+    SpotifyTrack,
+    TimeRange,
+    TopResponse,
+  } from '../../types/spotify';
+
+  type Tab = 'tracks' | 'artists' | 'genres';
+  type RangeKey = 'short' | 'medium' | 'long';
+
+  const RANGE_MAP: Record<RangeKey, TimeRange> = {
+    short: 'short_term',
+    medium: 'medium_term',
+    long: 'long_term',
+  };
+
+  const POLL_MS = 60_000;
+  const isDev = import.meta.env.DEV;
+
+  const root = document.querySelector<HTMLElement>('[data-listening]');
+  if (root) init(root);
+
+  function init(root: HTMLElement): void {
+    const errorCopy = root.dataset.error ?? 'Something went wrong.';
+    const emptyCopy = root.dataset.empty ?? 'Nothing here yet.';
+    const loadingCopy = root.dataset.loading ?? 'Loading';
+
+    const pick = <T extends Element>(selector: string): T => {
+      const element = root.querySelector<T>(selector);
+      if (!element) throw new Error(`Listening: missing ${selector}`);
+      return element;
+    };
+
+    const nowCard = pick<HTMLElement>('[data-now]');
+    const nowLink = pick<HTMLAnchorElement>('[data-now-link]');
+    const nowArt = pick<HTMLElement>('[data-now-art]');
+    const nowTrack = pick<HTMLElement>('[data-now-track]');
+    const nowArtist = pick<HTMLElement>('[data-now-artist]');
+    const nowBars = pick<HTMLElement>('[data-now-bars]');
+    const nowFallback = pick<HTMLElement>('[data-now-fallback]');
+    const recentList = pick<HTMLOListElement>('[data-recent]');
+    const recentFallback = pick<HTMLElement>('[data-recent-fallback]');
+    const mockBadge = pick<HTMLElement>('[data-mock]');
+    const panel = pick<HTMLElement>('[data-panel]');
+    const panelStatus = pick<HTMLElement>('[data-panel-status]');
+    const topList = pick<HTMLOListElement>('[data-top-list]');
+    const genresWrap = pick<HTMLElement>('[data-genres]');
+    const tabButtons = [
+      ...root.querySelectorAll<HTMLButtonElement>('[data-tab]'),
+    ];
+    const rangeButtons = [
+      ...root.querySelectorAll<HTMLButtonElement>('[data-range]'),
+    ];
+
+    let tab: Tab = 'tracks';
+    let rangeKey: RangeKey = 'short';
+    let rangeRequest = 0;
+    const topCache = new Map<RangeKey, TopResponse>();
+
+    const markMocked = (wasMocked: boolean): void => {
+      if (wasMocked) mockBadge.hidden = false;
+    };
+
+    const fetchWithMock = async <T,>(
+      url: string,
+      mock: () => Promise<T> | T,
+    ): Promise<{ data: T; mocked: boolean }> => {
+      try {
+        const response = await fetch(url, {
+          headers: { Accept: 'application/json' },
+        });
+        if (!response.ok) throw new Error(`Request failed (${response.status})`);
+        return { data: (await response.json()) as T, mocked: false };
+      } catch (error) {
+        if (!isDev) throw error;
+        return { data: await mock(), mocked: true };
+      }
+    };
+
+    const initials = (value: string): string =>
+      value.trim().charAt(0).toUpperCase();
+
+    const timeAgo = (iso: string): string => {
+      const minutes = Math.max(
+        1,
+        Math.round((Date.now() - new Date(iso).getTime()) / 60_000),
+      );
+      if (minutes < 60) return `${minutes} min ago`;
+      const hours = Math.round(minutes / 60);
+      if (hours < 24) return `${hours} h ago`;
+      return `${Math.round(hours / 24)} d ago`;
+    };
+
+    const renderNow = (data: NowResponse): void => {
+      const playing = data.nowPlaying;
+      nowCard.dataset.state = playing ? 'playing' : 'idle';
+      nowLink.hidden = !playing;
+      nowFallback.hidden = Boolean(playing);
+      if (!playing) return;
+
+      nowTrack.textContent = playing.name;
+      nowArtist.textContent = playing.artists.join(', ');
+      nowArt.style.backgroundImage = playing.image
+        ? `url("${playing.image}")`
+        : '';
+      nowArt.textContent = playing.image ? '' : initials(playing.name);
+      nowBars.dataset.playing = String(playing.isPlaying);
+      if (playing.url) {
+        nowLink.href = playing.url;
+        nowLink.target = '_blank';
+        nowLink.rel = 'noopener noreferrer';
+      } else {
+        nowLink.removeAttribute('href');
+      }
+    };
+
+    const renderRecent = (items: RecentTrack[]): void => {
+      recentList.replaceChildren();
+      recentFallback.hidden = items.length > 0;
+
+      for (const item of items.slice(0, 5)) {
+        const row = document.createElement('li');
+        row.className = 'recent__item';
+
+        const art = document.createElement('span');
+        art.className = 'recent__art';
+        art.setAttribute('aria-hidden', 'true');
+        if (item.image) art.style.backgroundImage = `url("${item.image}")`;
+        else art.textContent = initials(item.name);
+
+        const text = document.createElement('span');
+        text.className = 'recent__text';
+        const name = document.createElement('span');
+        name.className = 'recent__name';
+        name.textContent = item.name;
+        const artist = document.createElement('span');
+        artist.className = 'recent__artist mono';
+        artist.textContent = item.artists.join(', ');
+        text.append(name, artist);
+
+        const when = document.createElement('span');
+        when.className = 'recent__when mono';
+        when.textContent = timeAgo(item.playedAt);
+
+        row.append(art, text, when);
+        recentList.append(row);
+      }
+    };
+
+    const loadNow = async (): Promise<void> => {
+      try {
+        const { data, mocked: wasMocked } = await fetchWithMock<NowResponse>(
+          '/api/spotify?view=now',
+          async () => (await import('./listening-mock')).mockNow,
+        );
+        markMocked(wasMocked);
+        renderNow(data);
+        renderRecent(data.recent);
+      } catch {
+        nowCard.dataset.state = 'error';
+        nowLink.hidden = true;
+        nowFallback.hidden = false;
+        nowFallback.textContent = errorCopy;
+      }
+    };
+
+    const makeArt = (image: string | null, label: string): HTMLElement => {
+      const art = document.createElement('span');
+      art.className = 'top-item__art';
+      art.setAttribute('aria-hidden', 'true');
+      if (image) art.style.backgroundImage = `url("${image}")`;
+      else art.textContent = initials(label);
+      return art;
+    };
+
+    const makeText = (
+      name: string,
+      sub: string,
+      url: string | null,
+    ): HTMLElement => {
+      const text = document.createElement('span');
+      text.className = 'top-item__text';
+      const title = document.createElement('span');
+      title.className = 'top-item__name';
+      title.textContent = name;
+      const detail = document.createElement('span');
+      detail.className = 'top-item__sub mono';
+      detail.textContent = sub;
+
+      if (url) {
+        const link = document.createElement('a');
+        link.className = 'top-item__link';
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.append(title, detail);
+        text.append(link);
+      } else {
+        text.append(title, detail);
+      }
+      return text;
+    };
+
+    const makeRank = (index: number): HTMLElement => {
+      const rank = document.createElement('span');
+      rank.className = 'top-item__rank mono';
+      rank.textContent = String(index + 1).padStart(2, '0');
+      return rank;
+    };
+
+    const renderTrack = (track: SpotifyTrack, index: number): HTMLLIElement => {
+      const row = document.createElement('li');
+      row.className = 'top-item';
+      row.append(
+        makeRank(index),
+        makeArt(track.image, track.name),
+        makeText(track.name, track.artists.join(', '), track.url),
+      );
+      return row;
+    };
+
+    const renderArtist = (
+      artist: SpotifyArtist,
+      index: number,
+    ): HTMLLIElement => {
+      const row = document.createElement('li');
+      row.className = 'top-item';
+      row.append(
+        makeRank(index),
+        makeArt(artist.image, artist.name),
+        makeText(artist.name, artist.genres.slice(0, 2).join(' · '), artist.url),
+      );
+      return row;
+    };
+
+    const renderGenres = (genres: GenreCount[]): void => {
+      genresWrap.replaceChildren();
+      if (genres.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'listening__fallback';
+        empty.textContent = emptyCopy;
+        genresWrap.append(empty);
+        return;
+      }
+
+      const max = Math.max(...genres.map((genre) => genre.count));
+      for (const genre of genres) {
+        const row = document.createElement('div');
+        row.className = 'genre';
+
+        const name = document.createElement('span');
+        name.className = 'genre__name';
+        name.textContent =
+          genre.name.charAt(0).toUpperCase() + genre.name.slice(1);
+
+        const track = document.createElement('span');
+        track.className = 'genre__track';
+        const bar = document.createElement('span');
+        bar.className = 'genre__bar';
+        bar.style.width = `${Math.max(8, Math.round((genre.count / max) * 100))}%`;
+        track.append(bar);
+
+        const count = document.createElement('span');
+        count.className = 'genre__count mono';
+        count.textContent = String(genre.count);
+
+        row.append(name, track, count);
+        genresWrap.append(row);
+      }
+    };
+
+    const renderTop = (data: TopResponse): void => {
+      const showGenres = tab === 'genres';
+      topList.hidden = showGenres;
+      genresWrap.hidden = !showGenres;
+
+      if (showGenres) {
+        renderGenres(data.genres);
+        return;
+      }
+
+      topList.replaceChildren();
+      const items =
+        tab === 'tracks'
+          ? data.tracks.map((track, index) => renderTrack(track, index))
+          : data.artists.map((artist, index) => renderArtist(artist, index));
+
+      if (items.length === 0) {
+        panelStatus.hidden = false;
+        panelStatus.textContent = emptyCopy;
+        return;
+      }
+      items.slice(0, 5).forEach((item) => topList.append(item));
+      panelStatus.hidden = true;
+    };
+
+    const syncPressed = (): void => {
+      tabButtons.forEach((button) =>
+        button.setAttribute('aria-pressed', String(button.dataset.tab === tab)),
+      );
+      rangeButtons.forEach((button) =>
+        button.setAttribute(
+          'aria-pressed',
+          String(button.dataset.range === rangeKey),
+        ),
+      );
+    };
+
+    const loadTop = async (): Promise<void> => {
+      const requested = rangeKey;
+      const request = ++rangeRequest;
+      panel.setAttribute('aria-busy', 'true');
+      panelStatus.hidden = false;
+      panelStatus.textContent = `${loadingCopy}…`;
+
+      let data = topCache.get(requested);
+      if (!data) {
+        try {
+          const result = await fetchWithMock<TopResponse>(
+            `/api/spotify?view=top&range=${RANGE_MAP[requested]}`,
+            async () =>
+              (await import('./listening-mock')).mockTop(RANGE_MAP[requested]),
+          );
+          markMocked(result.mocked);
+          data = result.data;
+          topCache.set(requested, data);
+        } catch {
+          if (request !== rangeRequest) return;
+          panel.setAttribute('aria-busy', 'false');
+          panelStatus.hidden = false;
+          panelStatus.textContent = errorCopy;
+          topList.hidden = true;
+          genresWrap.hidden = true;
+          return;
+        }
+      }
+
+      if (request !== rangeRequest) return;
+      panel.setAttribute('aria-busy', 'false');
+      renderTop(data);
+    };
+
+    tabButtons.forEach((button) =>
+      button.addEventListener('click', () => {
+        tab = (button.dataset.tab ?? 'tracks') as Tab;
+        syncPressed();
+        const cached = topCache.get(rangeKey);
+        if (cached) {
+          panelStatus.hidden = true;
+          renderTop(cached);
+        } else {
+          void loadTop();
+        }
+      }),
+    );
+
+    rangeButtons.forEach((button) =>
+      button.addEventListener('click', () => {
+        rangeKey = (button.dataset.range ?? 'short') as RangeKey;
+        syncPressed();
+        void loadTop();
+      }),
+    );
+
+    void loadNow();
+    void loadTop();
+    window.setInterval(() => {
+      if (!document.hidden) void loadNow();
+    }, POLL_MS);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) void loadNow();
+    });
+  }
+</script>
+
+<style>
+  .listening {
+    display: grid;
+    gap: 1.5rem;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border: 1px solid var(--line);
+  }
+
+  .listening__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .listening__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+
+  .listening__now,
+  .listening__recent {
+    display: grid;
+  }
+
+  .listening__recent {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .listening__label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .listening__pulse {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  [data-now][data-state='playing'] .listening__pulse {
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+
+  .now {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .now__art {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    aspect-ratio: 1;
+    background: var(--bg-elev) center / cover no-repeat;
+    color: var(--fg-muted);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+  }
+
+  .now__text {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .now__track {
+    overflow: hidden;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.15;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .now__artist {
+    overflow: hidden;
+    color: var(--fg-muted);
+    font-size: 0.7rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .now__bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 1rem;
+  }
+
+  .now__bars span {
+    width: 3px;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleY(0.3);
+    transform-origin: bottom;
+  }
+
+  .now__bars[data-playing='true'] span {
+    animation: equalizer 0.9s ease-in-out infinite alternate;
+  }
+
+  .now__bars span:nth-child(2) {
+    animation-delay: -0.2s;
+  }
+
+  .now__bars span:nth-child(3) {
+    animation-delay: -0.45s;
+  }
+
+  .now__bars span:nth-child(4) {
+    animation-delay: -0.1s;
+  }
+
+  .listening__fallback {
+    color: var(--fg-muted);
+  }
+
+  :global(.recent) {
+    display: grid;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  :global(.recent__item) {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.65rem;
+    padding-block: 0.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  :global(.recent__item:first-child) {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  :global(.recent__art) {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    aspect-ratio: 1;
+    background: var(--bg-elev) center / cover no-repeat;
+    color: var(--fg-muted);
+    font-size: 0.75rem;
+  }
+
+  :global(.recent__text) {
+    display: grid;
+    min-width: 0;
+  }
+
+  :global(.recent__name) {
+    overflow: hidden;
+    font-size: 0.9rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  :global(.recent__artist),
+  :global(.recent__when) {
+    overflow: hidden;
+    color: var(--fg-muted);
+    font-size: 0.65rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .listening__top {
+    display: grid;
+    gap: 0.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .listening__top .listening__label {
+    margin-bottom: 0;
+  }
+
+  .listening__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .listening__chips--range {
+    margin-bottom: 0.25rem;
+  }
+
+  .listening__chip {
+    padding: 0.3rem 0.65rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--fg-muted);
+    font-size: 0.7rem;
+    transition:
+      color 0.2s var(--ease-out),
+      border-color 0.2s var(--ease-out);
+  }
+
+  .listening__chip:hover,
+  .listening__chip:focus-visible {
+    color: var(--fg);
+    border-color: var(--fg-muted);
+  }
+
+  .listening__chip[aria-pressed='true'] {
+    color: var(--bg);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .listening__panel {
+    min-height: 12rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  :global(.top-list) {
+    display: grid;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  :global(.top-item) {
+    display: grid;
+    grid-template-columns: 1.75rem 2.25rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.65rem;
+    padding-block: 0.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  :global(.top-item__rank) {
+    color: var(--fg-muted);
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+  }
+
+  :global(.top-item__art) {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    aspect-ratio: 1;
+    background: var(--bg-elev) center / cover no-repeat;
+    color: var(--fg-muted);
+    font-size: 0.75rem;
+  }
+
+  :global(.top-item__text),
+  :global(.top-item__link) {
+    display: grid;
+    min-width: 0;
+  }
+
+  :global(.top-item__name) {
+    overflow: hidden;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  :global(.top-item__sub) {
+    overflow: hidden;
+    color: var(--fg-muted);
+    font-size: 0.65rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  :global(.genres) {
+    display: grid;
+    gap: 0.85rem;
+    padding-block: 0.25rem;
+  }
+
+  :global(.genre) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1.5rem;
+    align-items: center;
+    gap: 0.35rem 0.75rem;
+  }
+
+  :global(.genre__name) {
+    overflow: hidden;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  :global(.genre__track) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    height: 0.35rem;
+    background: var(--bg-elev);
+  }
+
+  :global(.genre__bar) {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transform-origin: left;
+    animation: grow 0.6s var(--ease-out) both;
+  }
+
+  :global(.genre__count) {
+    color: var(--fg-muted);
+    font-size: 0.7rem;
+    text-align: right;
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.25;
+    }
+  }
+
+  @keyframes equalizer {
+    from {
+      transform: scaleY(0.25);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+
+  @keyframes grow {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .now__bars span {
+      animation: none;
+      transform: scaleY(0.6);
+    }
+
+    :global(.genre__bar) {
+      animation: none;
+    }
+  }
+</style>

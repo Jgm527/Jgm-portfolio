@@ -16,6 +16,7 @@ export const site = {
     linkedin:
       'https://www.linkedin.com/in/javier-guisande-moreira-b82371335/' as
         string | null,
+    spotify: null as string | null, // TODO: public Spotify profile URL
   },
   cv: null as string | null, // TODO: '/cv/Javier-Guisande-CV.pdf'
   theme: 'ice', // 'lime' | 'ember' | 'ice'

@@ -1,4 +1,20 @@
 export const copy = {
+  listening: {
+    statement: 'On repeat, lately.',
+    nowLabel: 'Now playing',
+    nothingPlaying: 'Nothing playing right now.',
+    recentLabel: 'Recently played',
+    topLabel: 'Top listening',
+    tabsLabel: 'Top listening',
+    rangeLabel: 'Time range',
+    tabs: { tracks: 'Top tracks', artists: 'Top artists', genres: 'Top genres' },
+    ranges: { short: '4 weeks', medium: '6 months', long: 'All time' },
+    empty: 'No listening data yet.',
+    error: 'Spotify is not connected right now. Try again later.',
+    loading: 'Loading',
+    mock: 'MOCK',
+    profile: 'Follow on Spotify ↗',
+  },
   work: {
     statement: 'Things I’ve built, shipped and taught.',
     intro:
@@ -31,6 +47,7 @@ export const copy = {
     skipToContent: 'Skip to content',
     menu: 'Menu',
     close: 'Close',
+    about: 'About',
     cv: 'Download CV',
     theme: {
       toLight: 'Switch to light theme',

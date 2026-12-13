@@ -1,0 +1,157 @@
+---
+import Base from '../layouts/Base.astro';
+import Listening from '../components/sections/Listening.astro';
+import { about } from '../data/about';
+import { site } from '../config/site';
+
+const links = [
+  site.links.github && { label: 'GitHub', href: site.links.github },
+  site.links.linkedin && { label: 'LinkedIn', href: site.links.linkedin },
+  site.links.spotify && { label: 'Spotify', href: site.links.spotify },
+].filter((link): link is { label: string; href: string } => Boolean(link));
+---
+
+<Base title={`${about.title} — ${site.name}`} description={site.seo.description}>
+  <div class="about section container">
+    <section class="about__main" aria-labelledby="about-title">
+      <h1
+        class="about__title"
+        id="about-title"
+        data-fx="split-reveal"
+        data-fx-hide
+      >
+        {about.title}
+      </h1>
+
+      <div class="about__intro">
+        {about.intro.map((paragraph) => (
+          <p class="prose-width" data-fx="fade-up">{paragraph}</p>
+        ))}
+      </div>
+
+      {about.blocks.map((block) => (
+        <section class="about__block" data-fx="fade-up">
+          <h2 class="about__block-title">{block.title}</h2>
+          {block.paragraphs.map((paragraph) => (
+            <p class="prose-width">{paragraph}</p>
+          ))}
+        </section>
+      ))}
+
+      <nav
+        class="about__elsewhere"
+        aria-label={about.elsewhereLabel}
+        data-fx="fade-up"
+      >
+        <p class="about__elsewhere-label mono">{about.elsewhereLabel}</p>
+        <ul class="about__links" role="list">
+          {links.map((link) => (
+            <li>
+              <a
+                class="mono"
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {link.label} ↗
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </section>
+
+    <aside class="about__aside" data-fx="fade-up">
+      <Listening />
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(19rem, 24rem);
+    align-items: start;
+    gap: clamp(2.5rem, 6vw, 6rem);
+    padding-block: 8rem var(--section-gap);
+  }
+
+  .about__main,
+  .about__aside {
+    min-width: 0;
+  }
+
+  .about__title {
+    max-width: 14ch;
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 8vw, 7.5rem);
+    font-weight: 600;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+  }
+
+  .about__intro {
+    display: grid;
+    gap: 1.25rem;
+    margin-block: 2.5rem 4rem;
+    color: var(--fg-muted);
+  }
+
+  .about__block {
+    display: grid;
+    gap: 1.25rem;
+    padding-top: 2.5rem;
+    margin-bottom: 4rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .about__block-title {
+    max-width: 22ch;
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3.5vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1.05;
+  }
+
+  .about__block p {
+    color: var(--fg-muted);
+  }
+
+  .about__elsewhere {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem 2rem;
+  }
+
+  .about__elsewhere-label {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .about__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .about__links a {
+    color: var(--fg-muted);
+    transition: color 0.2s var(--ease-out);
+  }
+
+  .about__links a:hover,
+  .about__links a:focus-visible {
+    color: var(--fg);
+  }
+
+  @media (max-width: 980px) {
+    .about {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

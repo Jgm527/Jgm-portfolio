@@ -4,6 +4,9 @@ import { copy } from '../data/copy';
 
 <footer class="site-footer container">
   <p class="mono">{copy.footer}</p>
+  <nav class="site-footer__nav" aria-label="Footer">
+    <a class="site-footer__link mono" href="/about">{copy.ui.about}</a>
+  </nav>
   {copy.footerStackNote && (
     <p class="site-footer__note mono">{copy.footerStackNote}</p>
   )}
@@ -13,9 +16,25 @@ import { copy } from '../data/copy';
   .site-footer {
     display: flex;
     flex-wrap: wrap;
+    align-items: baseline;
     justify-content: space-between;
     gap: 0.5rem 2rem;
     color: var(--fg-muted);
     border-top: 1px solid var(--line);
+  }
+
+  .site-footer__nav {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .site-footer__link {
+    color: var(--fg-muted);
+    transition: color 0.2s var(--ease-out);
+  }
+
+  .site-footer__link:hover,
+  .site-footer__link:focus-visible {
+    color: var(--fg);
   }
 </style>
