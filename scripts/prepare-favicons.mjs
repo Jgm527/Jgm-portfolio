@@ -7,8 +7,9 @@
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
+import logo from '../src/assets/logo-paths.json' with { type: 'json' };
 
-const ACCENT = { r: 127, g: 214, b: 255, alpha: 1 };
+const MARK = { r: 242, g: 239, b: 233, alpha: 1 }; // --fg
 const BG = '#0d0d0d';
 const FILL = 0.92; // share of the canvas width the mark occupies
 
@@ -28,6 +29,19 @@ const targets = [
 
 mkdirSync('public', { recursive: true });
 
+// Adaptive SVG favicon: black mark on light browser UI, light mark on dark.
+const svgPaths = logo.paths.map((d) => `<path d="${d}"/>`).join('\n  ');
+const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="58 68 632 334">
+  <style>
+    path { fill: #0d0d0d; }
+    @media (prefers-color-scheme: dark) { path { fill: #f2efe9; } }
+  </style>
+  ${svgPaths}
+</svg>
+`;
+writeFileSync('public/favicon.svg', faviconSvg);
+console.log('public/favicon.svg');
+
 const pngs = new Map();
 
 for (const target of targets) {
@@ -41,7 +55,7 @@ for (const target of targets) {
       width: meta.width,
       height: meta.height,
       channels: 4,
-      background: ACCENT,
+      background: MARK,
     },
   })
     .composite([{ input: trimmed, blend: 'dest-in' }])
