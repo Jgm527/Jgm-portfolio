@@ -11,7 +11,10 @@ const links = [
 ].filter((link): link is { label: string; href: string } => Boolean(link));
 ---
 
-<Base title={`${about.title} — ${site.name}`} description={site.seo.description}>
+<Base
+  title={`${about.title} — ${site.name}`}
+  description={site.seo.description}
+>
   <div class="about section container">
     <section class="about__main" aria-labelledby="about-title">
       <h1
@@ -25,7 +28,9 @@ const links = [
 
       <div class="about__intro">
         {about.intro.map((paragraph) => (
-          <p class="prose-width" data-fx="fade-up">{paragraph}</p>
+          <p class="prose-width" data-fx="fade-up">
+            {paragraph}
+          </p>
         ))}
       </div>
 

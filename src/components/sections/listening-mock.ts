@@ -55,13 +55,29 @@ export const mockNow: NowResponse = {
 
 const artists = [
   { id: 'meridian', name: 'Meridian', genres: ['post-hardcore', 'emo'] },
-  { id: 'silver-coast', name: 'Silver Coast', genres: ['shoegaze', 'dream pop'] },
-  { id: 'low-season', name: 'Low Season', genres: ['post-hardcore', 'math rock'] },
+  {
+    id: 'silver-coast',
+    name: 'Silver Coast',
+    genres: ['shoegaze', 'dream pop'],
+  },
+  {
+    id: 'low-season',
+    name: 'Low Season',
+    genres: ['post-hardcore', 'math rock'],
+  },
   { id: 'vanta', name: 'Vanta', genres: ['metalcore', 'djent'] },
   { id: 'hollow-pines', name: 'Hollow Pines', genres: ['indie rock', 'emo'] },
-  { id: 'paper-harbour', name: 'Paper Harbour', genres: ['indie pop', 'dream pop'] },
+  {
+    id: 'paper-harbour',
+    name: 'Paper Harbour',
+    genres: ['indie pop', 'dream pop'],
+  },
   { id: 'night-ferry', name: 'Night Ferry', genres: ['shoegaze'] },
-  { id: 'glass-antenna', name: 'Glass Antenna', genres: ['math rock', 'post-rock'] },
+  {
+    id: 'glass-antenna',
+    name: 'Glass Antenna',
+    genres: ['math rock', 'post-rock'],
+  },
 ];
 
 const trackNames = [
@@ -77,12 +93,35 @@ const trackNames = [
   'Harbour',
 ];
 
+const albumNames = ['Northbound', 'Slow Weather', 'Tidal'];
+
 export function mockTop(range: TimeRange): TopResponse {
   const depth = range === 'short_term' ? 6 : range === 'medium_term' ? 8 : 10;
 
   const tracks = trackNames.slice(0, depth).map((name, index) => ({
-    ...track(name, artists[index % artists.length].name, 'Mock album'),
+    ...track(
+      name,
+      artists[index % artists.length].name,
+      albumNames[index % albumNames.length],
+    ),
   }));
+
+  const albumCounts = new Map<string, { artists: string[]; count: number }>();
+  for (const item of tracks) {
+    const existing = albumCounts.get(item.album);
+    if (existing) existing.count += 1;
+    else albumCounts.set(item.album, { artists: item.artists, count: 1 });
+  }
+  const albums = [...albumCounts.entries()]
+    .map(([name, info]) => ({
+      id: name,
+      name,
+      artists: info.artists,
+      image: null,
+      url: null,
+      count: info.count,
+    }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 
   const topArtists = artists.slice(0, depth).map((artist) => ({
     ...artist,
@@ -101,5 +140,5 @@ export function mockTop(range: TimeRange): TopResponse {
     .sort((a, b) => b.count - a.count)
     .slice(0, 8);
 
-  return { range, tracks, artists: topArtists, genres };
+  return { range, tracks, artists: topArtists, albums, genres };
 }

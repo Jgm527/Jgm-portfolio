@@ -34,6 +34,15 @@ export interface GenreCount {
   count: number;
 }
 
+export interface AlbumSummary {
+  id: string;
+  name: string;
+  artists: string[];
+  image: string | null;
+  url: string | null;
+  count: number;
+}
+
 export interface NowResponse {
   nowPlaying: NowPlaying | null;
   recent: RecentTrack[];
@@ -43,13 +52,12 @@ export interface TopResponse {
   range: TimeRange;
   tracks: SpotifyTrack[];
   artists: SpotifyArtist[];
+  albums: AlbumSummary[];
+  /** Empty while Spotify does not expose artist genres; kept for other sources. */
   genres: GenreCount[];
 }
 
 export interface ApiError {
   error:
-    | 'method_not_allowed'
-    | 'unknown_view'
-    | 'not_configured'
-    | 'upstream_error';
+    'method_not_allowed' | 'unknown_view' | 'not_configured' | 'upstream_error';
 }

@@ -10,15 +10,15 @@ case-study page per work entry.
 
 ## Commands
 
-| Command               | What it does                                  |
-| --------------------- | --------------------------------------------- |
-| `npm run dev`         | Start the dev server on http://localhost:4321 |
-| `npm run build`       | Build the static site into `dist/`            |
-| `npm run preview`     | Preview the production build                  |
-| `npm run check`       | Type-check the project with `astro check`     |
-| `npm run lint`        | Run ESLint                                    |
-| `npm run format`      | Format with Prettier                          |
-| `npm run check:todos` | List every open TODO placeholder              |
+| Command                | What it does                                  |
+| ---------------------- | --------------------------------------------- |
+| `npm run dev`          | Start the dev server on http://localhost:4321 |
+| `npm run build`        | Build the static site into `dist/`            |
+| `npm run preview`      | Preview the production build                  |
+| `npm run check`        | Type-check the project with `astro check`     |
+| `npm run lint`         | Run ESLint                                    |
+| `npm run format`       | Format with Prettier                          |
+| `npm run check:todos`  | List every open TODO placeholder              |
 | `npm run spotify:auth` | One-time Spotify authorization (About page)   |
 
 ## How to change things

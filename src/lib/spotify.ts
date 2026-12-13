@@ -1,4 +1,5 @@
 import type {
+  AlbumSummary,
   GenreCount,
   NowPlaying,
   NowResponse,
@@ -108,7 +109,12 @@ interface RawTrack {
   name: string;
   duration_ms: number;
   artists: { name: string }[];
-  album: { name: string; images: RawImage[] };
+  album: {
+    id?: string;
+    name: string;
+    images: RawImage[];
+    external_urls?: { spotify?: string };
+  };
   external_urls?: { spotify?: string };
 }
 
@@ -140,7 +146,8 @@ function pickImage(
   size: 'small' | 'medium',
 ): string | null {
   if (!images || images.length === 0) return null;
-  const index = size === 'small' ? images.length - 1 : Math.min(1, images.length - 1);
+  const index =
+    size === 'small' ? images.length - 1 : Math.min(1, images.length - 1);
   return images[index]?.url ?? null;
 }
 
@@ -168,15 +175,35 @@ function countGenres(artists: SpotifyArtist[]): GenreCount[] {
     .slice(0, 8);
 }
 
+/** Groups the top tracks by album: how many of your top tracks share each one. */
+function topAlbums(tracks: RawTrack[]): AlbumSummary[] {
+  const albums = new Map<string, AlbumSummary>();
+  for (const track of tracks) {
+    const key = track.album.id ?? track.album.name;
+    const existing = albums.get(key);
+    if (existing) {
+      existing.count += 1;
+      continue;
+    }
+    albums.set(key, {
+      id: key,
+      name: track.album.name,
+      artists: track.artists.map((artist) => artist.name),
+      image: pickImage(track.album.images, 'small'),
+      url: track.album.external_urls?.spotify ?? null,
+      count: 1,
+    });
+  }
+  return [...albums.values()]
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+    .slice(0, 8);
+}
+
 export async function getNow(env: SpotifyEnv): Promise<NowResponse> {
   const [current, recent] = await Promise.all([
     // Spotify answers 503 here when there is no active device: that is
     // "nothing playing", not a failure.
-    spotifyGet<RawCurrentlyPlaying>(
-      env,
-      '/me/player/currently-playing',
-      [503],
-    ),
+    spotifyGet<RawCurrentlyPlaying>(env, '/me/player/currently-playing', [503]),
     spotifyGet<RawRecentlyPlayed>(env, '/me/player/recently-played?limit=8'),
   ]);
 
@@ -223,10 +250,13 @@ export async function getTop(
     url: artist.external_urls?.spotify ?? null,
   }));
 
+  const rawTracks = tracks?.items ?? [];
+
   return {
     range,
-    tracks: (tracks?.items ?? []).map(mapTrack),
+    tracks: rawTracks.map(mapTrack),
     artists: topArtists,
+    albums: topAlbums(rawTracks),
     genres: countGenres(topArtists),
   };
 }

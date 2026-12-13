@@ -7,7 +7,11 @@ export const copy = {
     topLabel: 'Top listening',
     tabsLabel: 'Top listening',
     rangeLabel: 'Time range',
-    tabs: { tracks: 'Top tracks', artists: 'Top artists', genres: 'Top genres' },
+    tabs: {
+      tracks: 'Top tracks',
+      artists: 'Top artists',
+      albums: 'Top albums',
+    },
     ranges: { short: '4 weeks', medium: '6 months', long: 'All time' },
     empty: 'No listening data yet.',
     error: 'Spotify is not connected right now. Try again later.',

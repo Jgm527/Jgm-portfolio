@@ -65,7 +65,9 @@ const server = createServer(async (request, response) => {
   if (error || !code || returnedState !== state) {
     response.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
     response.end('Authorization failed or state mismatch. Check the terminal.');
-    console.error(`Authorization failed: ${error ?? 'missing code or bad state'}`);
+    console.error(
+      `Authorization failed: ${error ?? 'missing code or bad state'}`,
+    );
     server.close();
     process.exitCode = 1;
     return;

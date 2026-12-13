@@ -4,7 +4,7 @@ import { copy } from '../../data/copy';
 const tabs = [
   { key: 'tracks', label: copy.listening.tabs.tracks },
   { key: 'artists', label: copy.listening.tabs.artists },
-  { key: 'genres', label: copy.listening.tabs.genres },
+  { key: 'albums', label: copy.listening.tabs.albums },
 ] as const;
 
 const ranges = [
@@ -27,7 +27,9 @@ const ranges = [
     <h2 class="listening__title" id="listening-title">
       {copy.listening.statement}
     </h2>
-    <span class="todo-badge mono" data-mock hidden>{copy.listening.mock}</span>
+    <span class="todo-badge mono" data-mock hidden>
+      {copy.listening.mock}
+    </span>
   </div>
 
   <div class="listening__now" data-now data-state="loading">
@@ -42,7 +44,10 @@ const ranges = [
         <span class="now__artist mono" data-now-artist></span>
       </span>
       <span class="now__bars" data-now-bars aria-hidden="true">
-        <span></span><span></span><span></span><span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
       </span>
     </a>
     <p class="listening__fallback" data-now-fallback>
@@ -60,7 +65,11 @@ const ranges = [
 
   <div class="listening__top">
     <p class="listening__label mono">{copy.listening.topLabel}</p>
-    <div class="listening__chips" role="group" aria-label={copy.listening.tabsLabel}>
+    <div
+      class="listening__chips"
+      role="group"
+      aria-label={copy.listening.tabsLabel}
+    >
       {tabs.map((tab) => (
         <button
           type="button"
@@ -89,19 +98,23 @@ const ranges = [
       ))}
     </div>
 
-    <div class="listening__panel" data-panel aria-live="polite" aria-busy="true">
+    <div
+      class="listening__panel"
+      data-panel
+      aria-live="polite"
+      aria-busy="true"
+    >
       <p class="listening__fallback" data-panel-status>
         {copy.listening.loading}…
       </p>
       <ol class="top-list" data-top-list hidden></ol>
-      <div class="genres" data-genres hidden></div>
     </div>
   </div>
 </section>
 
 <script>
   import type {
-    GenreCount,
+    AlbumSummary,
     NowResponse,
     RecentTrack,
     SpotifyArtist,
@@ -110,7 +123,7 @@ const ranges = [
     TopResponse,
   } from '../../types/spotify';
 
-  type Tab = 'tracks' | 'artists' | 'genres';
+  type Tab = 'tracks' | 'artists' | 'albums';
   type RangeKey = 'short' | 'medium' | 'long';
 
   const RANGE_MAP: Record<RangeKey, TimeRange> = {
@@ -149,7 +162,6 @@ const ranges = [
     const panel = pick<HTMLElement>('[data-panel]');
     const panelStatus = pick<HTMLElement>('[data-panel-status]');
     const topList = pick<HTMLOListElement>('[data-top-list]');
-    const genresWrap = pick<HTMLElement>('[data-genres]');
     const tabButtons = [
       ...root.querySelectorAll<HTMLButtonElement>('[data-tab]'),
     ];
@@ -174,7 +186,8 @@ const ranges = [
         const response = await fetch(url, {
           headers: { Accept: 'application/json' },
         });
-        if (!response.ok) throw new Error(`Request failed (${response.status})`);
+        if (!response.ok)
+          throw new Error(`Request failed (${response.status})`);
         return { data: (await response.json()) as T, mocked: false };
       } catch (error) {
         if (!isDev) throw error;
@@ -333,62 +346,38 @@ const ranges = [
       row.append(
         makeRank(index),
         makeArt(artist.image, artist.name),
-        makeText(artist.name, artist.genres.slice(0, 2).join(' · '), artist.url),
+        makeText(
+          artist.name,
+          artist.genres.slice(0, 2).join(' · '),
+          artist.url,
+        ),
       );
       return row;
     };
 
-    const renderGenres = (genres: GenreCount[]): void => {
-      genresWrap.replaceChildren();
-      if (genres.length === 0) {
-        const empty = document.createElement('p');
-        empty.className = 'listening__fallback';
-        empty.textContent = emptyCopy;
-        genresWrap.append(empty);
-        return;
-      }
-
-      const max = Math.max(...genres.map((genre) => genre.count));
-      for (const genre of genres) {
-        const row = document.createElement('div');
-        row.className = 'genre';
-
-        const name = document.createElement('span');
-        name.className = 'genre__name';
-        name.textContent =
-          genre.name.charAt(0).toUpperCase() + genre.name.slice(1);
-
-        const track = document.createElement('span');
-        track.className = 'genre__track';
-        const bar = document.createElement('span');
-        bar.className = 'genre__bar';
-        bar.style.width = `${Math.max(8, Math.round((genre.count / max) * 100))}%`;
-        track.append(bar);
-
-        const count = document.createElement('span');
-        count.className = 'genre__count mono';
-        count.textContent = String(genre.count);
-
-        row.append(name, track, count);
-        genresWrap.append(row);
-      }
+    const renderAlbum = (album: AlbumSummary, index: number): HTMLLIElement => {
+      const row = document.createElement('li');
+      row.className = 'top-item';
+      const sub = `${album.artists.join(', ')} · ${album.count} ${
+        album.count === 1 ? 'track' : 'tracks'
+      }`;
+      row.append(
+        makeRank(index),
+        makeArt(album.image, album.name),
+        makeText(album.name, sub, album.url),
+      );
+      return row;
     };
 
     const renderTop = (data: TopResponse): void => {
-      const showGenres = tab === 'genres';
-      topList.hidden = showGenres;
-      genresWrap.hidden = !showGenres;
-
-      if (showGenres) {
-        renderGenres(data.genres);
-        return;
-      }
-
+      topList.hidden = false;
       topList.replaceChildren();
       const items =
         tab === 'tracks'
           ? data.tracks.map((track, index) => renderTrack(track, index))
-          : data.artists.map((artist, index) => renderArtist(artist, index));
+          : tab === 'artists'
+            ? data.artists.map((artist, index) => renderArtist(artist, index))
+            : data.albums.map((album, index) => renderAlbum(album, index));
 
       if (items.length === 0) {
         panelStatus.hidden = false;
@@ -435,7 +424,6 @@ const ranges = [
           panelStatus.hidden = false;
           panelStatus.textContent = errorCopy;
           topList.hidden = true;
-          genresWrap.hidden = true;
           return;
         }
       }
@@ -766,48 +754,6 @@ const ranges = [
     white-space: nowrap;
   }
 
-  :global(.genres) {
-    display: grid;
-    gap: 0.85rem;
-    padding-block: 0.25rem;
-  }
-
-  :global(.genre) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 1.5rem;
-    align-items: center;
-    gap: 0.35rem 0.75rem;
-  }
-
-  :global(.genre__name) {
-    overflow: hidden;
-    font-family: var(--font-display);
-    font-size: 0.9rem;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  :global(.genre__track) {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    height: 0.35rem;
-    background: var(--bg-elev);
-  }
-
-  :global(.genre__bar) {
-    display: block;
-    height: 100%;
-    background: var(--accent);
-    transform-origin: left;
-    animation: grow 0.6s var(--ease-out) both;
-  }
-
-  :global(.genre__count) {
-    color: var(--fg-muted);
-    font-size: 0.7rem;
-    text-align: right;
-  }
-
   @keyframes pulse {
     0%,
     100% {
@@ -827,20 +773,10 @@ const ranges = [
     }
   }
 
-  @keyframes grow {
-    from {
-      transform: scaleX(0);
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .now__bars span {
       animation: none;
       transform: scaleY(0.6);
-    }
-
-    :global(.genre__bar) {
-      animation: none;
     }
   }
 </style>
