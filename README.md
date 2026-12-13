@@ -75,6 +75,10 @@ The listening section reads from `/api/spotify`, which needs credentials:
 
 Locally, without credentials, the section shows mock data with a `MOCK` badge.
 
+Refresh tokens expire (Spotify currently gives them ~180 days): when the
+section stops working, rerun `npm run spotify:auth`, update
+`SPOTIFY_REFRESH_TOKEN` in Vercel and redeploy.
+
 ## Status
 
 Phases 0–8 of the build plan are done: setup, design tokens, content model,
