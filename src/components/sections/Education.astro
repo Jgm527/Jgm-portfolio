@@ -13,7 +13,7 @@ const isDev = import.meta.env.DEV;
 >
   <SectionHeading id="education-title" statement={copy.education.statement} />
 
-  <h3 class="education__label mono">({copy.education.formalLabel})</h3>
+  <h3 class="education__label mono">{copy.education.formalLabel}</h3>
   <ul class="education__list" role="list">
     {education.formal.map((entry) => (
       <li class="education__item" data-fx="fade-up">
@@ -32,11 +32,12 @@ const isDev = import.meta.env.DEV;
           <span class="todo-badge mono">TODO: start year</span>
         )}
         <p class="education__note">{entry.note}</p>
+        {entry.status && <p class="education__status mono">{entry.status}</p>}
       </li>
     ))}
   </ul>
 
-  <h3 class="education__label mono">({copy.education.eventsLabel})</h3>
+  <h3 class="education__label mono">{copy.education.eventsLabel}</h3>
   <ul class="education__list" role="list">
     {education.events.map((entry) => (
       <li class="education__item" data-fx="fade-up">
@@ -86,5 +87,13 @@ const isDev = import.meta.env.DEV;
   .education__note {
     max-width: 70ch;
     color: var(--fg-muted);
+  }
+
+  .education__status {
+    margin-top: 0.35rem;
+    color: var(--fg-muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 </style>
