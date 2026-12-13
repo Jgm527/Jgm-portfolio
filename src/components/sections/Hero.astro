@@ -38,9 +38,6 @@ const metaParts = [site.role, site.location, site.availability].filter(
       ))}
     </p>
     <div class="hero__actions">
-      <a class="hero__cta mono" href="#work">
-        {site.cta}
-      </a>
       {site.cv ? (
         <a class="hero__cv mono" href={site.cv} download>
           {copy.ui.cv}
@@ -55,6 +52,9 @@ const metaParts = [site.role, site.location, site.availability].filter(
           {copy.ui.cv}
         </button>
       )}
+      <a class="hero__cta mono" href="#work">
+        {site.cta}
+      </a>
     </div>
   </div>
 
@@ -106,7 +106,7 @@ const metaParts = [site.role, site.location, site.availability].filter(
   .hero__bottom {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-end;
+    align-items: baseline;
     justify-content: space-between;
     gap: 1rem;
   }
@@ -125,7 +125,7 @@ const metaParts = [site.role, site.location, site.availability].filter(
   .hero__actions {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: baseline;
     gap: 0.75rem 1rem;
   }
 
@@ -137,19 +137,18 @@ const metaParts = [site.role, site.location, site.availability].filter(
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    padding: 0 1rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
+    padding: 0;
+    border: 0;
     color: var(--fg-muted);
-    transition:
-      color 0.2s var(--ease-out),
-      border-color 0.2s var(--ease-out);
+    background: none;
+    transition: color 0.2s var(--ease-out);
   }
 
   .hero__cv:hover:not(:disabled),
   .hero__cv:focus-visible {
     color: var(--fg);
-    border-color: var(--fg-muted);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   .hero__cv:disabled {

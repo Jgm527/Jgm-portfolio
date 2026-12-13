@@ -5,7 +5,7 @@ export const site = {
   heroLines: ['Building with AI,', 'not AI building.'],
   subline:
     'Developer who cares how things work under the hood. I build across web, AI and automation, from idea to interface.',
-  location: 'Vigo, Spain',
+  location: 'Vigo, Spain, Planet Earth',
   availability: null as string | null, // TODO: 'Available for: internships / junior roles / freelance'
   cta: 'See what I do ↓',
   intro:
