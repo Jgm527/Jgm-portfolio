@@ -75,6 +75,7 @@ async function getAccessToken(env: SpotifyEnv): Promise<string> {
 async function spotifyGet<T>(
   env: SpotifyEnv,
   path: string,
+  tolerate: readonly number[] = [],
 ): Promise<T | null> {
   const token = await getAccessToken(env);
   const response = await fetch(`${API_URL}${path}`, {
@@ -82,7 +83,10 @@ async function spotifyGet<T>(
   });
 
   // 204: the endpoint has nothing to say (for example, nothing playing).
-  if (response.status === 204) return null;
+  // Tolerated statuses behave the same way (see the currently-playing call).
+  if (response.status === 204 || tolerate.includes(response.status)) {
+    return null;
+  }
   if (response.status === 401) {
     tokenCache = null;
     throw new Error('Spotify rejected the access token');
@@ -122,7 +126,7 @@ interface RawArtist {
   id: string;
   name: string;
   images: RawImage[];
-  genres: string[];
+  genres?: string[];
   external_urls?: { spotify?: string };
 }
 
@@ -166,7 +170,13 @@ function countGenres(artists: SpotifyArtist[]): GenreCount[] {
 
 export async function getNow(env: SpotifyEnv): Promise<NowResponse> {
   const [current, recent] = await Promise.all([
-    spotifyGet<RawCurrentlyPlaying>(env, '/me/player/currently-playing'),
+    // Spotify answers 503 here when there is no active device: that is
+    // "nothing playing", not a failure.
+    spotifyGet<RawCurrentlyPlaying>(
+      env,
+      '/me/player/currently-playing',
+      [503],
+    ),
     spotifyGet<RawRecentlyPlayed>(env, '/me/player/recently-played?limit=8'),
   ]);
 
@@ -208,7 +218,8 @@ export async function getTop(
     id: artist.id,
     name: artist.name,
     image: pickImage(artist.images, 'small'),
-    genres: artist.genres,
+    // Some artists come back without a genres field.
+    genres: artist.genres ?? [],
     url: artist.external_urls?.spotify ?? null,
   }));
 
