@@ -11,7 +11,10 @@ export const site = {
   intro:
     'I’m Javier, a developer based in Vigo, Spain. I came into software through systems and IT support, and I like understanding how things work under the hood, whether it’s a database schema, an automation flow or a piece of hardware. Today I build products that combine web, AI and automation, and I also teach what I learn through talks and workshops.',
   email: 'javierguisandemoreira@gmail.com',
-  links: { github: null as string | null, linkedin: null as string | null }, // TODO
+  links: {
+    github: 'https://github.com/Jgm527',
+    linkedin: 'https://www.linkedin.com/in/javier-guisande-moreira-b82371335/',
+  },
   cv: null as string | null, // TODO: '/cv/Javier-Guisande-CV.pdf'
   theme: 'ice', // 'lime' | 'ember' | 'ice'
   flags: {
