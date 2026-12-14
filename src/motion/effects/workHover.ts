@@ -72,6 +72,7 @@ export const workHover: Effect = (el, _opts, ctx) => {
       overwrite: true,
     });
     rows.forEach((other) => {
+      other.classList.toggle('is-active', other === row);
       const link = other.querySelector<HTMLElement>('.work-row__link');
       if (link) {
         gsap.to(link, {
@@ -81,7 +82,6 @@ export const workHover: Effect = (el, _opts, ctx) => {
         });
       }
     });
-    row.classList.add('is-active');
   };
 
   const hideNow = () => {

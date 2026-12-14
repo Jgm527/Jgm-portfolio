@@ -62,7 +62,11 @@ const preview = data.cover ? data.cover.src : '';
     transition: color 0.25s var(--ease-out);
   }
 
-  /* Contrasting panel that opens from the centre outwards. */
+  /* Contrasting panel that opens from the centre outwards.
+     The state is driven by .is-active (managed by the work-hover effect) so
+     the panel, the text colour and the preview always agree. Closing is
+     faster than opening so sweeping the cursor never leaves a trail of
+     half-open panels. */
   .work-row__link::before {
     content: '';
     position: absolute;
@@ -71,7 +75,7 @@ const preview = data.cover ? data.cover.src : '';
     background: var(--accent);
     border-radius: 0.5rem;
     clip-path: inset(0 50% 0 50%);
-    transition: clip-path 0.55s var(--ease-out);
+    transition: clip-path 0.18s var(--ease-out);
   }
 
   .work-row__link > * {
@@ -79,12 +83,25 @@ const preview = data.cover ? data.cover.src : '';
     z-index: 1;
   }
 
-  .work-row__link:is(:hover, :focus-visible)::before {
+  .work-row.is-active .work-row__link::before {
     clip-path: inset(0 0 0 0);
+    transition-duration: 0.4s;
   }
 
-  .work-row__link:is(:hover, :focus-visible) {
+  .work-row.is-active .work-row__link {
     color: var(--bg);
+  }
+
+  /* Reduced motion: the work-hover effect does not run, so fall back to
+     plain hover. The global reduced-motion rule makes it instant. */
+  @media (prefers-reduced-motion: reduce) {
+    .work-row__link:is(:hover, :focus-visible)::before {
+      clip-path: inset(0 0 0 0);
+    }
+
+    .work-row__link:is(:hover, :focus-visible) {
+      color: var(--bg);
+    }
   }
 
   .work-row__link:focus-visible {
@@ -97,7 +114,8 @@ const preview = data.cover ? data.cover.src : '';
     color: var(--fg-muted);
   }
 
-  .work-row__link:is(:hover, :focus-visible)
+  .work-row.is-active
+    .work-row__link
     :is(.work-row__index, .work-row__type, .work-row__year) {
     color: var(--bg);
   }
