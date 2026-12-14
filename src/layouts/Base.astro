@@ -100,5 +100,21 @@ const { title, description } = Astro.props;
       import { initMotion } from '../motion';
       initMotion();
     </script>
+    <script>
+      // Easter egg for whoever opens the console.
+      import { site } from '../config/site';
+
+      const accent = 'color: #7fd6ff; font-weight: 600;';
+      const dim = 'color: #a09b93;';
+
+      console.log('%cWhat are you doing here?', `${accent} font-size: 1.5rem;`);
+      console.log(
+        '%cYou found the console. Your prize: the knowledge that someone spent an entire afternoon centering a div.\n' +
+          'Nothing to steal here, unless you count my taste in fonts.\n\n' +
+          `If you’re still reading, we’d probably get along → ${site.email}\n` +
+          'The source → https://github.com/Jgm527/Jgm-portfolio',
+        dim,
+      );
+    </script>
   </body>
 </html>
