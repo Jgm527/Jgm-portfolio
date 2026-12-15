@@ -59,18 +59,21 @@ export const workHover: Effect = (el, _opts, ctx) => {
     hideTween?.kill();
     hideTween = null;
     const src = row.dataset.preview;
-    if (!src) return;
-    setPreview(src);
-    if (x !== undefined && y !== undefined) {
-      gsap.set(preview, { x: x + 24, y: y + 24 });
+    if (src) {
+      setPreview(src);
+      if (x !== undefined && y !== undefined) {
+        gsap.set(preview, { x: x + 24, y: y + 24 });
+      }
+      gsap.to(preview, {
+        opacity: 1,
+        scale: 1,
+        duration: 0.3,
+        ease: 'power3.out',
+        overwrite: true,
+      });
     }
-    gsap.to(preview, {
-      opacity: 1,
-      scale: 1,
-      duration: 0.3,
-      ease: 'power3.out',
-      overwrite: true,
-    });
+    // The row state does not depend on a preview image: entries without a
+    // cover still open their panel and swap the copy.
     rows.forEach((other) => {
       other.classList.toggle('is-active', other === row);
       const link = other.querySelector<HTMLElement>('.work-row__link');
