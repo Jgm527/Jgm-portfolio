@@ -6,7 +6,7 @@ export const site = {
   subline:
     'Developer who cares how things work under the hood. I build across web, AI and automation, from idea to interface.',
   location: 'Vigo, Spain, Planet Earth',
-  availability: null as string | null, // TODO: 'Available for: internships / junior roles / freelance'
+  availability: 'Available for projects and opportunities worldwide.',
   cta: 'See what I do ↓',
   intro:
     'I’m Javier, a developer based in Vigo, Spain. I came into software through systems and IT support, and I like understanding how things work under the hood, whether it’s a database schema, an automation flow or a piece of hardware. Today I build products that combine web, AI and automation, and I also teach what I learn through talks and workshops.',
@@ -18,7 +18,7 @@ export const site = {
         string | null,
     spotify: null as string | null, // TODO: public Spotify profile URL
   },
-  cv: null as string | null, // TODO: '/cv/Javier-Guisande-CV.pdf'
+  cv: '/cv/JavierGuisande_CV.pdf',
   theme: 'ice', // 'lime' | 'ember' | 'ice'
   flags: {
     preloader: true,

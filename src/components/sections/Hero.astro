@@ -3,7 +3,7 @@ import { site } from '../../config/site';
 import { copy } from '../../data/copy';
 
 const metaParts = [site.role, site.location, site.availability].filter(
-  (part): part is string => Boolean(part),
+  (part): part is NonNullable<typeof part> => Boolean(part),
 );
 ---
 
