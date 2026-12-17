@@ -7,7 +7,7 @@ year: 2026
 oneLiner: Every student leaves with a vault of their own.
 hook: Build an agent that answers from your own notes
 role: Workshop facilitator
-timeline: 10 December 2026
+timeline: 18 December 2026
 stack: []
 status: Delivered
 facts:
@@ -15,7 +15,9 @@ facts:
     value: Hands-on workshop, 90 minutes
   - label: Audience
     value: First-year DAW students
-links: []
+links:
+  - label: Presentation
+    url: https://presentacion-1daw.vercel.app/
 draft: false
 ---
 

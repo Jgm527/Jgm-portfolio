@@ -17,7 +17,11 @@ facts:
     value: Second-year DAM/DAW students
   - label: Material
     value: 11-slide deck and a 6-page companion website with script, demo and reference
-links: []        # TODO: companion website / slides
+links:
+  - label: Slides
+    url: https://charlavault.vercel.app/charla-memoria-externa/slides/
+  - label: Slides repo
+    url: https://github.com/Jgm527/charlaVault
 draft: false
 ---
 

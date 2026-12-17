@@ -32,11 +32,13 @@ I worked on the database and on booking through channels outside the app, such a
 
 - Supabase as the backend: PostgreSQL, authentication and edge functions in one service.
 - DeepSeek and GPT-4o for the language models, with Whisper and text-to-speech for voice.
-- n8n to orchestrate the automation. <!-- TODO: why n8n? One or two sentences in his own words -->
+- n8n to orchestrate the automation: at the time it was what one of the team already knew how to use.
 - A freemium model with three tiers: €0, €12 and €30.
 
 ## Result
 
 First place at InnovaTech FP 2026 in the L’Oréal challenge, with 79/100 in the Xunta’s evaluation. Development continues, funded by the prize.
 
-<!-- TODO: What I’d do differently (1–2 sentences, his own words) -->
+## What I’d do differently
+
+Today I’d code the automations directly against an API, depending as little as possible on external services that are easy to replace and maintain.

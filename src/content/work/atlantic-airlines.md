@@ -11,7 +11,9 @@ team: Pair project with Enrique Caballero   # TODO: link to Enrique
 timeline: 18 – 31 May 2026, DAW coursework (2025–26)
 stack: [PostgreSQL, MongoDB Atlas, Python, Next.js, n8n, Discord]
 status: Completed, final delivery
-links: []        # TODO: repo / live demo / report
+links:
+  - label: Repository
+    url: https://github.com/Jgm527/atlantic-airlines
 draft: false
 ---
 

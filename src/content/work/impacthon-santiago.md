@@ -6,7 +6,7 @@ types: [Project, Competition]
 year: 2026
 oneLiner: Protein chains in 3D for biologists. 2nd place at Impacthon Santiago.
 hook: Step inside a protein chain
-role: Team member   # TODO: confirm my specific role
+role: Research, UI decisions, interactive labs and form fixes
 team: 6 people   # TODO: team names
 timeline: 10–12 April 2026, Impacthon Santiago (ETSE, USC)
 stack: []
@@ -32,4 +32,4 @@ For the Camélias challenge we built a tool for biologists working in bioinforma
 
 Second place in the Camélias challenge. This was a separate project from Maneva, with a different team: its merit stands on its own.
 
-<!-- TODO: project name, repo/demo link, team names, my specific role -->
+<!-- TODO: project name, repo/demo link, team names -->

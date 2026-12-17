@@ -26,7 +26,7 @@ You control the air traffic arriving at an airport from a terminal with custom c
 
 ## Key decisions
 
-- A command-driven interface instead of a complex GUI. <!-- TODO: why? his own words -->
+- A command-driven interface instead of a complex GUI: it was my first Java project and we hadn’t seen GUIs in class yet. Swing already felt like a stretch, so I stuck to what I knew, and the 1970s setting made a terminal feel right instead of out of place.
 - A fallback to preloaded data when no database is available, so the game always starts.
 - Progressive difficulty across airports instead of a single fixed scenario.
 - MVC architecture, with PostgreSQL persistence.
