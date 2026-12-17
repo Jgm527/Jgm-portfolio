@@ -128,3 +128,23 @@ a {
     scroll-behavior: auto !important;
   }
 }
+
+/* Theme switch: circle that expands from the header toggle */
+::view-transition-old(root) {
+  z-index: 1;
+  mix-blend-mode: normal;
+  animation: none;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+  mix-blend-mode: normal;
+  animation: none;
+}
+
+.theme-ripple {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-preloader) + 1);
+  pointer-events: none;
+}
